@@ -1,11 +1,6 @@
 @layer ui-molecules {
   .banner {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ui-space-3);
-    width: 100%;
     width: round(down, 100%, var(--ui-grid-cell));
     min-height: var(--ui-grid-cell);
     padding: var(--ui-space-2) var(--ui-space-4);
@@ -20,10 +15,6 @@
   }
 
   .body {
-    display: flex;
-    align-items: center;
-    gap: var(--ui-space-3);
-    flex: 1;
     min-width: 0;
   }
 
@@ -32,10 +23,6 @@
   }
 
   .textStack {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--ui-space-0-5);
     min-width: 0;
   }
 

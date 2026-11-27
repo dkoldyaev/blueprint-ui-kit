@@ -1,10 +1,10 @@
-import { Label, Text } from '../../atoms';
+import { Flex, Label, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './FormField.module.css';
 import { useId } from '../../hooks';
 
-export interface FormFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface FormFieldProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {
   readonly label?: React.ReactNode;
   readonly htmlFor?: string;
   readonly required?: boolean;
@@ -65,18 +65,20 @@ export function FormField({
       : children;
 
   return (
-    <div className={cn(styles.field, className)} {...rest}>
+    <Flex direction="column" gap="none" fullWidth className={cn(styles.field, className)} {...rest}>
       {(label !== undefined || labelAction !== undefined) && (
-        <div className={styles.header}>
+        <Flex align="center" justify="between" gap="sm" className={styles.header}>
           {label !== undefined && (
             <Label htmlFor={controlId} required={required} disabled={disabled}>
               {label}
             </Label>
           )}
           {labelAction}
-        </div>
+        </Flex>
       )}
-      <div className={styles.controlWrapper}>{renderedChildren}</div>
+      <Flex direction="column" fullWidth className={styles.controlWrapper}>
+        {renderedChildren}
+      </Flex>
       {hasError && (
         <Text
           id={errorId}
@@ -94,6 +96,6 @@ export function FormField({
           {hint}
         </Text>
       )}
-    </div>
+    </Flex>
   );
 }

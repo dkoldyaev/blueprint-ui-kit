@@ -1,4 +1,4 @@
-import { Button, Icon, Spinner } from '../../atoms';
+import { Button, Flex, Icon, Spinner } from '../../atoms';
 import { HeaderActions, type HeaderActionsProps } from './HeaderActions';
 import { HeaderBrand, type HeaderBrandProps } from './HeaderBrand';
 import { type HeaderUser, HeaderUserMenu, type HeaderUserProps } from './HeaderUserMenu';
@@ -91,7 +91,11 @@ function HeaderBase({
         : undefined;
 
   return (
-    <header
+    <Flex
+      as="header"
+      align="center"
+      justify="between"
+      fullWidth
       className={cn(styles.header, isSearchFocused && styles.searchFocused, className)}
       {...rest}
     >
@@ -102,13 +106,17 @@ function HeaderBase({
       )}
 
       {navigation !== undefined && (
-        <nav className={styles.navigation} aria-label="Primary navigation">
+        <Flex as="nav" align="center" gap="sm" className={styles.navigation} aria-label="Primary navigation">
           {navigation}
-        </nav>
+        </Flex>
       )}
 
       {search !== undefined && (
-        <div
+        <Flex
+          align="center"
+          justify="center"
+          flex="1"
+          minWidthZero
           className={styles.headerCenter}
           onFocus={() => setInternalSearchFocused(true)}
           onBlur={(e) => {
@@ -118,10 +126,10 @@ function HeaderBase({
           }}
         >
           {search}
-        </div>
+        </Flex>
       )}
 
-      <div className={styles.headerActions}>
+      <Flex align="center" gap="sm" className={styles.headerActions}>
         {statusSlot}
         {actions}
 
@@ -186,8 +194,8 @@ function HeaderBase({
         )}
 
         {children}
-      </div>
-    </header>
+      </Flex>
+    </Flex>
   );
 }
 

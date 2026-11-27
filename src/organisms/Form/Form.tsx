@@ -1,4 +1,4 @@
-import { Button, type ButtonVariant } from '../../atoms';
+import { Button, type ButtonVariant, Flex } from '../../atoms';
 import React, { forwardRef } from 'react';
 import { AlertBanner } from '../../molecules';
 import { cn } from '../../utils';
@@ -48,12 +48,18 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         <AlertBanner tone="success">{successMessage}</AlertBanner>
       )}
 
-      <div className={styles.fields}>{children}</div>
+      <Flex direction="column" gap="none" fullWidth className={styles.fields}>
+        {children}
+      </Flex>
 
-      {footer !== undefined && <div className={styles.footer}>{footer}</div>}
+      {footer !== undefined && (
+        <Flex align="center" justify="end" gap="grid" className={styles.footer}>
+          {footer}
+        </Flex>
+      )}
 
       {showDefaultFooter && (
-        <div className={styles.footer}>
+        <Flex align="center" justify="end" gap="grid" className={styles.footer}>
           {onCancel !== undefined && (
             <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
               {cancelLabel}
@@ -69,7 +75,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
               {submitLabel}
             </Button>
           )}
-        </div>
+        </Flex>
       )}
     </form>
   );

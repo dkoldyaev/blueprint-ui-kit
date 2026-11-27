@@ -8,17 +8,10 @@
   }
 
   .fields {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
     width: 100%;
   }
 
   .footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--ui-grid-cell);
     min-height: var(--ui-grid-cell);
     padding-top: 0;
   }

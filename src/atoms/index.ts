@@ -61,4 +61,24 @@ export {
   type SkeletonHeight,
 } from './Skeleton';
 export { Checkbox, type CheckboxProps } from './Checkbox';
+export {
+  Flex,
+  FlexItem,
+  type FlexProps,
+  type FlexElement,
+  type FlexDirection,
+  type FlexWrap,
+  type FlexAlign,
+  type FlexJustify,
+  type FlexAlignContent,
+  type FlexGap,
+  type FlexItemProps,
+  type FlexItemElement,
+  type FlexShorthand,
+  type FlexGrowValue,
+  type FlexShrinkValue,
+  type FlexBasisValue,
+  type FlexAlignSelf,
+  type FlexOrderValue,
+} from './Flex';
 export { Icon, type IconProps, type IconSize, type IconTone } from './Icon';

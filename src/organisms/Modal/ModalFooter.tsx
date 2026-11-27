@@ -1,16 +1,17 @@
 import { cn } from '../../utils';
+import { Flex } from '../../atoms';
 import React from 'react';
 import styles from './Modal.module.css';
 
 export type ModalFooterJustify = 'start' | 'center' | 'end' | 'between';
 
-export interface ModalFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ModalFooterProps extends React.HTMLAttributes<HTMLElement> {
   readonly justify?: ModalFooterJustify;
   readonly children: React.ReactNode;
   readonly className?: string;
 }
 
-export interface ModalFooterActionsProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ModalFooterActionsProps extends React.HTMLAttributes<HTMLElement> {
   readonly children: React.ReactNode;
   readonly className?: string;
 }
@@ -24,9 +25,9 @@ export function ModalFooterActions({
   ...restProps
 }: ModalFooterActionsProps): React.ReactElement {
   return (
-    <div className={cn(styles.footerActions, className)} {...restProps}>
+    <Flex align="center" gap="sm" className={cn(styles.footerActions, className)} {...restProps}>
       {children}
-    </div>
+    </Flex>
   );
 }
 
@@ -41,14 +42,17 @@ function ModalFooterRoot({
   ...restProps
 }: ModalFooterProps): React.ReactElement {
   return (
-    <div
+    <Flex
+      align="center"
+      justify={justify}
+      gap="md"
       data-bp-snap=""
       data-min-grids="2"
       className={cn(styles.footer, 'bp-snap', styles[`footer-justify-${justify}`], className)}
       {...restProps}
     >
       {children}
-    </div>
+    </Flex>
   );
 }
 

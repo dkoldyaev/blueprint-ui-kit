@@ -2,11 +2,12 @@ import React, { forwardRef, useMemo } from 'react';
 import { SectionContext, type SectionContextValue } from './SectionContext';
 import { SectionHeader, type SectionHeaderProps } from '../SectionHeader';
 import { cn } from '../../utils';
+import { Flex } from '../../atoms';
 import styles from './Section.module.css';
 
 export type SectionPadding = 'none' | 'xs' | 'sm' | 'md' | 'lg';
 
-export interface SectionBodyProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SectionBodyProps extends React.HTMLAttributes<HTMLElement> {
   /**
    * Internal padding preset for body content.
    * @default 'md'
@@ -33,13 +34,15 @@ export interface SectionBodyProps extends React.HTMLAttributes<HTMLDivElement> {
  * SectionBody provides standardized semantic content padding and layout spacing
  * beneath a SectionHeader on the Blueprint grid.
  */
-export const SectionBody = forwardRef<HTMLDivElement, SectionBodyProps>(function SectionBody(
+export const SectionBody = forwardRef<HTMLElement, SectionBodyProps>(function SectionBody(
   { padding = 'md', paddingX, paddingY, gap = 'none', className, children, ...rest },
   ref,
 ) {
   return (
-    <div
+    <Flex
       ref={ref}
+      direction="column"
+      fullWidth
       className={cn(
         styles.body,
         styles[`padding-${padding}`],
@@ -51,7 +54,7 @@ export const SectionBody = forwardRef<HTMLDivElement, SectionBodyProps>(function
       {...rest}
     >
       {children}
-    </div>
+    </Flex>
   );
 });
 
@@ -88,8 +91,11 @@ const SectionBase = forwardRef<HTMLElement, SectionProps>(function Section(
 
   return (
     <SectionContext.Provider value={contextValue}>
-      <Comp
-        ref={ref as React.Ref<any>}
+      <Flex
+        ref={ref}
+        as={Comp}
+        direction="column"
+        fullWidth
         className={cn(
           styles.section,
           padding !== undefined && styles[`sectionPadding-${padding}`],
@@ -100,7 +106,7 @@ const SectionBase = forwardRef<HTMLElement, SectionProps>(function Section(
         {...rest}
       >
         {children}
-      </Comp>
+      </Flex>
     </SectionContext.Provider>
   );
 });

@@ -1,10 +1,10 @@
+import { Flex, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './EmptyState.module.css';
-import { Text } from '../../atoms';
 import { useBlueprintGrid } from '../../hooks';
 
-export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly icon?: React.ReactNode;
   readonly title: React.ReactNode;
   readonly description?: React.ReactNode;
@@ -12,7 +12,7 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 }
 
 /**
- * EmptyState molecule for zero-data tables, Kanban columns, and queues.
+ * EmptyState molecule for zero-data tables, board columns, and queues.
  * Automatically snaps height and width to multiples of the 32px Blueprint grid.
  */
 export function EmptyState({
@@ -26,8 +26,13 @@ export function EmptyState({
   const emptyRef = useBlueprintGrid<HTMLDivElement>([title, description]);
 
   return (
-    <div
+    <Flex
       ref={emptyRef}
+      direction="column"
+      align="center"
+      justify="center"
+      gap="sm"
+      fullWidth
       data-bp-snap=""
       data-min-grids="4"
       className={cn(styles.emptyState, className)}
@@ -42,7 +47,11 @@ export function EmptyState({
           {description}
         </Text>
       )}
-      {action !== undefined && <div className={styles.actions}>{action}</div>}
-    </div>
+      {action !== undefined && (
+        <Flex align="center" gap="sm" className={styles.actions}>
+          {action}
+        </Flex>
+      )}
+    </Flex>
   );
 }

@@ -1,11 +1,12 @@
 import React, { forwardRef } from 'react';
 import { useBlueprintGrid, useControllableState } from '../../hooks';
 import { cn } from '../../utils';
+import { Flex } from '../../atoms';
 import { SectionHeader } from '../SectionHeader';
 import styles from './CollapsibleSection.module.css';
 
 export interface CollapsibleSectionProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.HTMLAttributes<HTMLElement>,
   'title'
 > {
   readonly title: React.ReactNode;
@@ -26,7 +27,7 @@ export interface CollapsibleSectionProps extends Omit<
  * Composes SectionHeader on the 32px Blueprint grid with an expandable body container
  * managed via useControllableState.
  */
-export const CollapsibleSection = forwardRef<HTMLDivElement, CollapsibleSectionProps>(
+export const CollapsibleSection = forwardRef<HTMLElement, CollapsibleSectionProps>(
   function CollapsibleSection(
     {
       title,
@@ -53,8 +54,8 @@ export const CollapsibleSection = forwardRef<HTMLDivElement, CollapsibleSectionP
     const gridRef = useBlueprintGrid<HTMLDivElement>([isOpen, children]);
     const accessorySlot = accessory ?? accessoryAction;
 
-    const setMergedRef = (node: HTMLDivElement | null) => {
-      gridRef.current = node;
+    const setMergedRef = (node: HTMLElement | null) => {
+      gridRef.current = node as HTMLDivElement | null;
       if (typeof ref === 'function') {
         ref(node);
       } else if (ref) {
@@ -67,7 +68,13 @@ export const CollapsibleSection = forwardRef<HTMLDivElement, CollapsibleSectionP
     };
 
     return (
-      <div ref={setMergedRef} className={cn(styles.section, className)} {...rest}>
+      <Flex
+        ref={setMergedRef}
+        direction="column"
+        fullWidth
+        className={cn(styles.section, className)}
+        {...rest}
+      >
         <SectionHeader
           title={title}
           icon={icon}
@@ -90,7 +97,7 @@ export const CollapsibleSection = forwardRef<HTMLDivElement, CollapsibleSectionP
             {children}
           </div>
         )}
-      </div>
+      </Flex>
     );
   },
 );

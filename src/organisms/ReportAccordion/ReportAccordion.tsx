@@ -4,7 +4,7 @@ import {
   SectionHeader,
   type SectionHeaderTone,
 } from '../../molecules';
-import { Badge, type BadgeTone, Button, Icon, Paragraph } from '../../atoms';
+import { Badge, type BadgeTone, Button, Flex, Icon, Paragraph } from '../../atoms';
 import { LucideIcon, RefreshCw, Sparkles } from 'lucide-react';
 import { cn } from '../../utils';
 import React from 'react';
@@ -19,7 +19,7 @@ export interface ReportSectionGroup {
   readonly icon?: LucideIcon;
 }
 
-export interface ReportAccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface ReportAccordionProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly title?: React.ReactNode;
   readonly scoreLabel?: React.ReactNode;
   readonly scoreTone?: BadgeTone;
@@ -50,7 +50,7 @@ export function ReportAccordion({
   ...rest
 }: ReportAccordionProps): React.ReactElement {
   return (
-    <div className={cn(styles.report, className)} {...rest}>
+    <Flex direction="column" fullWidth className={cn(styles.report, className)} {...rest}>
       <SectionHeader
         title={title}
         icon={<Icon icon={Sparkles} size="sm" tone="success" />}
@@ -85,9 +85,9 @@ export function ReportAccordion({
         </div>
       )}
 
-      <div className={styles.sectionsList}>
+      <Flex direction="column" className={styles.sectionsList}>
         {sections.map((section) => (
-          <div key={section.id} className={styles.sectionBlock}>
+          <Flex key={section.id} direction="column" className={styles.sectionBlock}>
             <SectionHeader
               title={`${section.title} [${section.items.length}]`}
               tone={section.tone ?? 'neutral'}
@@ -99,9 +99,9 @@ export function ReportAccordion({
               defaultExpandedIds={section.defaultExpandedIds}
               defaultActionLabel={defaultActionLabel}
             />
-          </div>
+          </Flex>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }

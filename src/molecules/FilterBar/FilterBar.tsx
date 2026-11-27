@@ -1,4 +1,4 @@
-import { Badge, Text } from '../../atoms';
+import { Badge, Flex, Text } from '../../atoms';
 import { FilterBarReset, type FilterBarResetProps } from './FilterBarReset';
 import { Select, type SelectOption } from '../Select';
 import { cn } from '../../utils';
@@ -22,7 +22,7 @@ export interface FilterBarSelectConfig {
   readonly onChange: (value: string) => void;
 }
 
-export interface FilterBarProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface FilterBarProps extends React.HTMLAttributes<HTMLElement> {
   readonly selects?: readonly FilterBarSelectConfig[];
   readonly tags?: readonly FilterBarTagItem[];
   readonly selectedTags?: readonly string[];
@@ -37,7 +37,7 @@ export interface FilterBarProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * FilterBar molecule.
- * Composes Select, TokenList, Text separators, and Reset Button on the 32px Blueprint grid.
+ * Composes Flex, Select, TokenList, Text separators, and Reset Button on the 32px Blueprint grid.
  */
 function FilterBarBase({
   selects = [],
@@ -58,8 +58,18 @@ function FilterBarBase({
     hasActiveFilters ?? (selects.some((s) => s.value !== '') || selectedTags.length > 0);
 
   return (
-    <div role="toolbar" aria-label="Filters" className={cn(styles.filterBar, className)} {...rest}>
-      <div className={styles.controlsGroup}>
+    <Flex
+      role="toolbar"
+      aria-label="Filters"
+      wrap
+      align="center"
+      justify="between"
+      gap="sm"
+      fullWidth
+      className={cn(styles.filterBar, className)}
+      {...rest}
+    >
+      <Flex wrap align="center" gap="1.5" flex="1" minWidthZero className={styles.controlsGroup}>
         {selects.map((filter, index) => (
           <React.Fragment key={filter.id}>
             {index > 0 && (
@@ -97,7 +107,7 @@ function FilterBarBase({
         )}
 
         {tags.length > 0 && (
-          <TokenList className={styles.tagList}>
+          <TokenList fullWidth={false} className={styles.tagList}>
             {(maxVisibleTags !== undefined ? tags.slice(0, maxVisibleTags) : tags).map((tag) => {
               const isSelected = selectedTags.includes(tag.label);
               const labelText = tagPrefix !== undefined ? `${tagPrefix}${tag.label}` : tag.label;
@@ -119,15 +129,15 @@ function FilterBarBase({
         )}
 
         {children}
-      </div>
+      </Flex>
 
-      <div className={styles.rightActions}>
+      <Flex inline align="center" gap="sm" className={styles.rightActions}>
         {computedHasActive && onReset !== undefined && (
           <FilterBarReset onReset={onReset} label={resetLabel} />
         )}
         {actionsSlot}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }
 

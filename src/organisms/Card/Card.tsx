@@ -1,4 +1,4 @@
-import { Checkbox, Heading, Link, Skeleton, Text } from '../../atoms';
+import { Checkbox, Flex, Heading, Link, Skeleton, Text } from '../../atoms';
 import { cn, GRID_CELL_PX } from '../../utils';
 import React, { forwardRef, useLayoutEffect, useRef } from 'react';
 import type { SemanticTone } from '../../tokens';
@@ -217,7 +217,7 @@ export const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(function CardB
   );
 });
 
-export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardFooterProps extends React.HTMLAttributes<HTMLElement> {
   /** Slot for metadata, timestamps, indicators or counts displayed on the left */
   readonly metaSlot?: React.ReactNode;
   /** Slot for action buttons or ButtonGroup displayed on the right */
@@ -228,23 +228,35 @@ export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 /**
  * CardFooter is a 32px-tall blueprint grid row with left metadata slot and right quick-actions slot.
  */
-export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(function CardFooter(
+export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function CardFooter(
   { metaSlot, actionsSlot, className, children, ...rest },
   ref,
 ) {
   return (
-    <div ref={ref} className={cn(styles.cardFooter, className)} {...rest}>
-      <div className={styles.cardFooterMeta}>
+    <Flex
+      ref={ref}
+      align="center"
+      justify="between"
+      gap="sm"
+      className={cn(styles.cardFooter, className)}
+      {...rest}
+    >
+      <Flex align="center" gap="sm" minWidthZero className={styles.cardFooterMeta}>
         {metaSlot}
         {children}
-      </div>
+      </Flex>
 
       {actionsSlot !== undefined && (
-        <div className={styles.cardQuickActions} onClick={(e) => e.stopPropagation()}>
+        <Flex
+          align="center"
+          gap="xs"
+          className={styles.cardQuickActions}
+          onClick={(e) => e.stopPropagation()}
+        >
           {actionsSlot}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 });
 

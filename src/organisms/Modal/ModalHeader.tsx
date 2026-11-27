@@ -1,12 +1,12 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { Button, Icon, Text } from '../../atoms';
+import { Button, Flex, Icon, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './Modal.module.css';
 import { useModalContext } from './ModalContext';
 import { X } from 'lucide-react';
 
-export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly title?: React.ReactNode;
   readonly description?: React.ReactNode;
   /** Primary icon displayed alongside title in the header */
@@ -21,7 +21,7 @@ export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   readonly className?: string;
 }
 
-export interface ModalHeaderMetaProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ModalHeaderMetaProps extends React.HTMLAttributes<HTMLElement> {
   readonly children: React.ReactNode;
   readonly className?: string;
 }
@@ -35,9 +35,9 @@ export function ModalHeaderMeta({
   ...restProps
 }: ModalHeaderMetaProps): React.ReactElement {
   return (
-    <div className={cn(styles.headerMeta, className)} {...restProps}>
+    <Flex wrap align="center" gap="sm" className={cn(styles.headerMeta, className)} {...restProps}>
       {children}
-    </div>
+    </Flex>
   );
 }
 
@@ -72,22 +72,32 @@ function ModalHeaderRoot({
     (!hideCloseButton && effectiveOnClose !== undefined);
 
   return (
-    <div
+    <Flex
+      direction="column"
+      justify="between"
+      gap="md"
       data-bp-snap=""
       data-min-grids="2"
       className={cn(styles.header, 'bp-snap', hasTabs && styles.headerWithTabs, className)}
       {...restProps}
     >
-      <div className={styles.headerBeforeTabs}>
+      <Flex direction="column" gap="md" className={styles.headerBeforeTabs}>
         {showTopRow && (
-          <div className={styles.headerTop}>
-            <div className={styles.titleGroup}>
+          <Flex align="start" justify="between" gap="lg" fullWidth className={styles.headerTop}>
+            <Flex direction="column" gap="xs" minWidthZero className={styles.titleGroup}>
               {title !== undefined && (
-                <div className={styles.titleRow}>
+                <Flex align="center" gap="sm" className={styles.titleRow}>
                   {icon !== undefined && (
-                    <span aria-hidden="true" className={styles.headerIconWrapper}>
+                    <Flex
+                      as="span"
+                      inline
+                      align="center"
+                      justify="center"
+                      aria-hidden="true"
+                      className={styles.headerIconWrapper}
+                    >
                       {icon}
-                    </span>
+                    </Flex>
                   )}
                   {isInsideDialog ? (
                     <DialogPrimitive.Title asChild>
@@ -100,7 +110,7 @@ function ModalHeaderRoot({
                       {title}
                     </Text>
                   )}
-                </div>
+                </Flex>
               )}
               {description !== undefined ? (
                 isInsideDialog ? (
@@ -119,9 +129,9 @@ function ModalHeaderRoot({
                   Dialog content
                 </DialogPrimitive.Description>
               ) : null}
-            </div>
+            </Flex>
 
-            <div className={styles.headerActions}>
+            <Flex align="center" gap="sm" className={styles.headerActions}>
               {actions}
               {!hideCloseButton &&
                 effectiveOnClose !== undefined &&
@@ -146,14 +156,18 @@ function ModalHeaderRoot({
                     <Icon icon={X} size="md" />
                   </Button>
                 ))}
-            </div>
-          </div>
+            </Flex>
+          </Flex>
         )}
-        {meta !== undefined && <div className={styles.headerMeta}>{meta}</div>}
-      </div>
+        {meta !== undefined && (
+          <Flex wrap align="center" gap="sm" className={styles.headerMeta}>
+            {meta}
+          </Flex>
+        )}
+      </Flex>
       {tabs !== undefined && <div className={styles.headerTabs}>{tabs}</div>}
       {children}
-    </div>
+    </Flex>
   );
 }
 

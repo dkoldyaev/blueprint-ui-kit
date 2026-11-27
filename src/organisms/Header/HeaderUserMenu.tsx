@@ -1,4 +1,4 @@
-import { Button, Icon, Text } from '../../atoms';
+import { Button, Flex, Icon, Text } from '../../atoms';
 import { LogIn, LogOut } from 'lucide-react';
 import { cn } from '../../utils';
 import React from 'react';
@@ -11,7 +11,7 @@ export interface HeaderUser {
   readonly isAnonymous?: boolean;
 }
 
-export interface HeaderUserProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HeaderUserProps extends React.HTMLAttributes<HTMLElement> {
   readonly user: HeaderUser;
   readonly loginLabel?: string;
   readonly logoutLabel?: string;
@@ -52,11 +52,19 @@ export function HeaderUserMenu({
       : 'U';
 
   return (
-    <div className={cn(styles.userProfileBadge, className)} {...rest}>
+    <Flex
+      inline
+      align="center"
+      gap="sm"
+      className={cn(styles.userProfileBadge, className)}
+      {...rest}
+    >
       {user.picture ? (
         <img src={user.picture} alt={user.name ?? 'User avatar'} className={styles.userAvatar} />
       ) : (
-        <div className={styles.userAvatarPlaceholder}>{userInitial}</div>
+        <Flex align="center" justify="center" className={styles.userAvatarPlaceholder}>
+          {userInitial}
+        </Flex>
       )}
       <Text as="span" variant="mono" className={styles.userName} title={user.email ?? user.name}>
         {user.name ?? user.email}
@@ -73,6 +81,6 @@ export function HeaderUserMenu({
           <Icon icon={LogOut} size="xs" />
         </Button>
       )}
-    </div>
+    </Flex>
   );
 }

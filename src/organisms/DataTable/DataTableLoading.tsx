@@ -1,4 +1,4 @@
-import { Spinner, Text } from '../../atoms';
+import { Flex, Spinner, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './DataTable.module.css';
@@ -15,12 +15,12 @@ export function DataTableLoading({
 }: DataTableLoadingProps): React.ReactElement {
   return (
     <div className={cn(styles.wrapper, className)} {...rest}>
-      <div className={styles.loadingState}>
+      <Flex align="center" justify="center" gap="md" className={styles.loadingState}>
         <Spinner size="md" label={label} />
         <Text variant="mono" tone="secondary">
           {label}
         </Text>
-      </div>
+      </Flex>
     </div>
   );
 }

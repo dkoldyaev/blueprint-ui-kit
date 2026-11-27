@@ -1,16 +1,11 @@
 @layer ui-molecules {
   .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     min-height: var(--ui-grid-cell);
     height: var(--ui-grid-cell);
     max-height: var(--ui-grid-cell);
     padding: 0 var(--ui-space-4);
     box-sizing: border-box;
-    width: 100%;
     user-select: none;
-    gap: var(--ui-space-2);
   }
 
   .headerDivider {
@@ -20,17 +15,12 @@
   }
 
   .titleGroup {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-2);
     min-width: 0;
   }
 
   .icon {
     flex-shrink: 0;
     color: var(--ui-text-secondary);
-    display: inline-flex;
-    align-items: center;
   }
 
   .title {
@@ -91,9 +81,6 @@
   }
 
   .accessory {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-2);
     flex-shrink: 0;
     height: var(--ui-grid-cell);
     box-sizing: border-box;
@@ -123,18 +110,12 @@
   }
 
   .actionsGroup {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-2);
     flex-shrink: 0;
     height: var(--ui-grid-cell);
     box-sizing: border-box;
   }
 
   .toggleHint {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-1-5);
     color: var(--ui-text-muted);
     transition: color var(--ui-transition-fast);
   }

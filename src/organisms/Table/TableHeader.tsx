@@ -1,8 +1,9 @@
 import { cn } from '../../utils';
+import { Flex } from '../../atoms';
 import React from 'react';
 import styles from './Table.module.css';
 
-export interface TableHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface TableHeaderProps extends React.HTMLAttributes<HTMLElement> {
   readonly actions?: React.ReactNode;
   readonly size?: 'sm' | 'md';
   readonly children?: React.ReactNode;
@@ -21,8 +22,11 @@ export function TableHeader({
   ...restProps
 }: TableHeaderProps): React.ReactElement {
   return (
-    <div
+    <Flex
       role="columnheader"
+      align="center"
+      justify="between"
+      minWidthZero
       className={cn(
         styles.header,
         size === 'md' ? styles.headerSizeMd : styles.headerSizeSm,
@@ -30,8 +34,14 @@ export function TableHeader({
       )}
       {...restProps}
     >
-      <div className={styles.headerTitleGroup}>{children}</div>
-      {actions !== undefined && <div className={styles.headerActions}>{actions}</div>}
-    </div>
+      <Flex align="center" gap="sm" minWidthZero className={styles.headerTitleGroup}>
+        {children}
+      </Flex>
+      {actions !== undefined && (
+        <Flex align="center" gap="xs" className={styles.headerActions}>
+          {actions}
+        </Flex>
+      )}
+    </Flex>
   );
 }

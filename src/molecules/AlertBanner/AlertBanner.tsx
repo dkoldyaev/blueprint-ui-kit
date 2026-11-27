@@ -1,5 +1,5 @@
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
-import { Button, Icon, Text } from '../../atoms';
+import { Button, Flex, Icon, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import type { SemanticTone } from '../../tokens';
@@ -8,7 +8,7 @@ import { useBlueprintGrid } from '../../hooks';
 
 export type AlertBannerTone = SemanticTone;
 
-export interface AlertBannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface AlertBannerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly tone?: AlertBannerTone;
   readonly title?: React.ReactNode;
   readonly onDismiss?: () => void;
@@ -29,7 +29,7 @@ const TONE_ICONS: Record<SemanticTone, typeof Info> = {
 
 /**
  * AlertBanner molecule replacing inline status/error/warning banners across pages and modals.
- * Composes `<Icon>`, `<Text>`, and `<Button>` and snaps to multiples of the 32px Blueprint grid.
+ * Composes `<Flex>`, `<Icon>`, `<Text>`, and `<Button>` and snaps to multiples of the 32px Blueprint grid.
  */
 export function AlertBanner({
   tone = 'info',
@@ -45,9 +45,13 @@ export function AlertBanner({
   const ariaRole = tone === 'danger' || tone === 'warning' ? 'alert' : 'status';
 
   return (
-    <div
+    <Flex
       ref={bannerRef}
       role={ariaRole}
+      align="center"
+      justify="between"
+      gap="md"
+      fullWidth
       data-bp-snap=""
       className={cn(
         styles.banner,
@@ -57,9 +61,9 @@ export function AlertBanner({
       )}
       {...rest}
     >
-      <div className={styles.body}>
+      <Flex align="center" gap="md" flex="1" minWidthZero className={styles.body}>
         <Icon icon={IconComponent} size="md" className={styles.icon} />
-        <div className={styles.textStack}>
+        <Flex direction="column" justify="center" gap="2xs" minWidthZero className={styles.textStack}>
           {title !== undefined && (
             <Text as="div" variant="mono-label" tone="primary">
               {title}
@@ -68,8 +72,8 @@ export function AlertBanner({
           <Text as="div" variant="body" tone="primary">
             {children}
           </Text>
-        </div>
-      </div>
+        </Flex>
+      </Flex>
       {onDismiss !== undefined && (
         <Button
           variant="ghost"
@@ -81,6 +85,6 @@ export function AlertBanner({
           <Icon icon={X} size="sm" />
         </Button>
       )}
-    </div>
+    </Flex>
   );
 }

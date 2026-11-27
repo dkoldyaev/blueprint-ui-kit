@@ -1,22 +1,11 @@
 @layer ui-molecules {
   .filterBar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
     min-height: var(--ui-grid-cell);
-    gap: var(--ui-space-2);
-    width: 100%;
     box-sizing: border-box;
   }
 
   .controlsGroup {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--ui-space-1-5);
     min-width: 0;
-    flex: 1;
   }
 
   .separator {
@@ -30,9 +19,6 @@
   }
 
   .rightActions {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-2);
     flex-shrink: 0;
   }
 }

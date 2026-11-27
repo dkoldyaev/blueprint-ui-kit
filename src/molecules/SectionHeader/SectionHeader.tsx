@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { Icon, Text } from '../../atoms';
+import { Flex, FlexItem, Icon, Text } from '../../atoms';
 import React, { forwardRef } from 'react';
 import { cn } from '../../utils';
 import type { SemanticTone } from '../../tokens';
@@ -9,7 +9,7 @@ export type SectionHeaderTone = SemanticTone;
 
 export type SectionHeaderVariant = 'mono' | 'sans';
 
-export interface SectionHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface SectionHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly title: React.ReactNode;
   readonly tone?: SectionHeaderTone;
   /** Primary icon slot displayed before the title */
@@ -32,7 +32,7 @@ export interface SectionHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEle
  * optional meta badge/counter, action accessory slot, semantic tone coloring,
  * bottom divider line, and optional collapsible toggle.
  */
-export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(function SectionHeader(
+export const SectionHeader = forwardRef<HTMLElement, SectionHeaderProps>(function SectionHeader(
   {
     title,
     tone = 'neutral',
@@ -52,9 +52,7 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
   },
   ref,
 ) {
-  const Component = as;
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (collapsible && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
       onToggle?.();
@@ -62,8 +60,13 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
   };
 
   return (
-    <Component
+    <Flex
       ref={ref}
+      as={as}
+      align="center"
+      justify="between"
+      gap="sm"
+      fullWidth
       className={cn(
         styles.header,
         tone === 'primary' && styles.tonePrimary,
@@ -86,11 +89,11 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
       aria-expanded={collapsible ? open : undefined}
       {...rest}
     >
-      <div className={styles.titleGroup}>
+      <Flex inline align="center" gap="sm" minWidthZero className={styles.titleGroup}>
         {icon !== undefined && (
-          <span className={styles.icon} aria-hidden="true">
+          <Flex as="span" inline align="center" className={styles.icon} aria-hidden="true">
             {icon}
-          </span>
+          </Flex>
         )}
         <Text
           as="h4"
@@ -101,29 +104,36 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
         >
           {title}
         </Text>
-        {badge !== undefined && <span className={styles.badge}>{badge}</span>}
-      </div>
+        {badge !== undefined && (
+          <FlexItem as="span" shrink={0} className={styles.badge}>
+            {badge}
+          </FlexItem>
+        )}
+      </Flex>
 
-      <div className={styles.actionsGroup}>
+      <Flex inline align="center" gap="sm" className={styles.actionsGroup}>
         {accessory !== undefined && (
-          <div
+          <Flex
+            inline
+            align="center"
+            gap="sm"
             className={styles.accessory}
             onClick={collapsible ? (e) => e.stopPropagation() : undefined}
             onKeyDown={collapsible ? (e) => e.stopPropagation() : undefined}
           >
             {accessory}
-          </div>
+          </Flex>
         )}
 
         {collapsible && (
-          <div className={styles.toggleHint}>
+          <Flex inline align="center" gap="1.5" className={styles.toggleHint}>
             <Text as="span" variant="mono" tone="muted" className={styles.toggleLabel}>
               {open ? collapseLabel : expandLabel}
             </Text>
             <Icon icon={open ? ChevronUp : ChevronDown} size="sm" className={styles.chevron} />
-          </div>
+          </Flex>
         )}
-      </div>
-    </Component>
+      </Flex>
+    </Flex>
   );
 });

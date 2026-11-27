@@ -1,0 +1,523 @@
+@layer ui-atoms {
+  /* =========================================================================
+   * 1. Flex Container Base & Display
+   * ========================================================================= */
+  .flex {
+    display: flex;
+    box-sizing: border-box;
+  }
+
+  .inline {
+    display: inline-flex;
+  }
+
+  /* =========================================================================
+   * 2. Flex Direction
+   * ========================================================================= */
+  .direction-row {
+    flex-direction: row;
+  }
+
+  .direction-row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  .direction-column {
+    flex-direction: column;
+  }
+
+  .direction-column-reverse {
+    flex-direction: column-reverse;
+  }
+
+  /* =========================================================================
+   * 3. Flex Wrap
+   * ========================================================================= */
+  .wrap-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .wrap-wrap {
+    flex-wrap: wrap;
+  }
+
+  .wrap-wrap-reverse {
+    flex-wrap: wrap-reverse;
+  }
+
+  /* =========================================================================
+   * 4. Align Items
+   * ========================================================================= */
+  .align-start {
+    align-items: flex-start;
+  }
+
+  .align-center {
+    align-items: center;
+  }
+
+  .align-end {
+    align-items: flex-end;
+  }
+
+  .align-stretch {
+    align-items: stretch;
+  }
+
+  .align-baseline {
+    align-items: baseline;
+  }
+
+  /* =========================================================================
+   * 5. Justify Content
+   * ========================================================================= */
+  .justify-start {
+    justify-content: flex-start;
+  }
+
+  .justify-center {
+    justify-content: center;
+  }
+
+  .justify-end {
+    justify-content: flex-end;
+  }
+
+  .justify-between {
+    justify-content: space-between;
+  }
+
+  .justify-around {
+    justify-content: space-around;
+  }
+
+  .justify-evenly {
+    justify-content: space-evenly;
+  }
+
+  /* =========================================================================
+   * 6. Align Content
+   * ========================================================================= */
+  .alignContent-start {
+    align-content: flex-start;
+  }
+
+  .alignContent-center {
+    align-content: center;
+  }
+
+  .alignContent-end {
+    align-content: flex-end;
+  }
+
+  .alignContent-between {
+    align-content: space-between;
+  }
+
+  .alignContent-around {
+    align-content: space-around;
+  }
+
+  .alignContent-evenly {
+    align-content: space-evenly;
+  }
+
+  .alignContent-stretch {
+    align-content: stretch;
+  }
+
+  /* =========================================================================
+   * 7. Unified Gap (gap)
+   * ========================================================================= */
+  .gap-none,
+  .gap-0 {
+    gap: var(--ui-space-0);
+  }
+
+  .gap-2xs,
+  .gap-0-5 {
+    gap: var(--ui-space-0-5);
+  }
+
+  .gap-xs,
+  .gap-1 {
+    gap: var(--ui-space-1);
+  }
+
+  .gap-1-5 {
+    gap: var(--ui-space-1-5);
+  }
+
+  .gap-sm,
+  .gap-2 {
+    gap: var(--ui-space-2);
+  }
+
+  .gap-2-5 {
+    gap: var(--ui-space-2-5);
+  }
+
+  .gap-md,
+  .gap-3 {
+    gap: var(--ui-space-3);
+  }
+
+  .gap-3-5 {
+    gap: var(--ui-space-3-5);
+  }
+
+  .gap-lg,
+  .gap-4 {
+    gap: var(--ui-space-4);
+  }
+
+  .gap-5 {
+    gap: var(--ui-space-5);
+  }
+
+  .gap-xl,
+  .gap-6 {
+    gap: var(--ui-space-6);
+  }
+
+  .gap-2xl,
+  .gap-8,
+  .gap-grid {
+    gap: var(--ui-space-8);
+  }
+
+  .gap-10 {
+    gap: var(--ui-space-10);
+  }
+
+  .gap-12 {
+    gap: var(--ui-space-12);
+  }
+
+  .gap-16 {
+    gap: var(--ui-space-16);
+  }
+
+  /* =========================================================================
+   * 8. Horizontal Gap (column-gap / gapX)
+   * ========================================================================= */
+  .gapX-none,
+  .gapX-0 {
+    column-gap: var(--ui-space-0);
+  }
+
+  .gapX-2xs,
+  .gapX-0-5 {
+    column-gap: var(--ui-space-0-5);
+  }
+
+  .gapX-xs,
+  .gapX-1 {
+    column-gap: var(--ui-space-1);
+  }
+
+  .gapX-1-5 {
+    column-gap: var(--ui-space-1-5);
+  }
+
+  .gapX-sm,
+  .gapX-2 {
+    column-gap: var(--ui-space-2);
+  }
+
+  .gapX-2-5 {
+    column-gap: var(--ui-space-2-5);
+  }
+
+  .gapX-md,
+  .gapX-3 {
+    column-gap: var(--ui-space-3);
+  }
+
+  .gapX-3-5 {
+    column-gap: var(--ui-space-3-5);
+  }
+
+  .gapX-lg,
+  .gapX-4 {
+    column-gap: var(--ui-space-4);
+  }
+
+  .gapX-5 {
+    column-gap: var(--ui-space-5);
+  }
+
+  .gapX-xl,
+  .gapX-6 {
+    column-gap: var(--ui-space-6);
+  }
+
+  .gapX-2xl,
+  .gapX-8,
+  .gapX-grid {
+    column-gap: var(--ui-space-8);
+  }
+
+  .gapX-10 {
+    column-gap: var(--ui-space-10);
+  }
+
+  .gapX-12 {
+    column-gap: var(--ui-space-12);
+  }
+
+  .gapX-16 {
+    column-gap: var(--ui-space-16);
+  }
+
+  /* =========================================================================
+   * 9. Vertical Gap (row-gap / gapY)
+   * ========================================================================= */
+  .gapY-none,
+  .gapY-0 {
+    row-gap: var(--ui-space-0);
+  }
+
+  .gapY-2xs,
+  .gapY-0-5 {
+    row-gap: var(--ui-space-0-5);
+  }
+
+  .gapY-xs,
+  .gapY-1 {
+    row-gap: var(--ui-space-1);
+  }
+
+  .gapY-1-5 {
+    row-gap: var(--ui-space-1-5);
+  }
+
+  .gapY-sm,
+  .gapY-2 {
+    row-gap: var(--ui-space-2);
+  }
+
+  .gapY-2-5 {
+    row-gap: var(--ui-space-2-5);
+  }
+
+  .gapY-md,
+  .gapY-3 {
+    row-gap: var(--ui-space-3);
+  }
+
+  .gapY-3-5 {
+    row-gap: var(--ui-space-3-5);
+  }
+
+  .gapY-lg,
+  .gapY-4 {
+    row-gap: var(--ui-space-4);
+  }
+
+  .gapY-5 {
+    row-gap: var(--ui-space-5);
+  }
+
+  .gapY-xl,
+  .gapY-6 {
+    row-gap: var(--ui-space-6);
+  }
+
+  .gapY-2xl,
+  .gapY-8,
+  .gapY-grid {
+    row-gap: var(--ui-space-8);
+  }
+
+  .gapY-10 {
+    row-gap: var(--ui-space-10);
+  }
+
+  .gapY-12 {
+    row-gap: var(--ui-space-12);
+  }
+
+  .gapY-16 {
+    row-gap: var(--ui-space-16);
+  }
+
+  /* =========================================================================
+   * 10. Dimensions & Overflow Helpers
+   * ========================================================================= */
+  .fullWidth {
+    width: 100%;
+  }
+
+  .fullHeight {
+    height: 100%;
+  }
+
+  .minWidthZero {
+    min-width: 0;
+  }
+
+  .minHeightZero {
+    min-height: 0;
+  }
+
+  /* =========================================================================
+   * 11. FlexItem — Child Flex Properties (flex, grow, shrink, basis, alignSelf, order)
+   * ========================================================================= */
+  .flexItem {
+    box-sizing: border-box;
+  }
+
+  .flex-1 {
+    flex: 1 1 0%;
+  }
+
+  .flex-auto {
+    flex: 1 1 auto;
+  }
+
+  .flex-initial {
+    flex: 0 1 auto;
+  }
+
+  .flex-none {
+    flex: 0 0 auto;
+  }
+
+  .grow-0 {
+    flex-grow: 0;
+  }
+
+  .grow-1 {
+    flex-grow: 1;
+  }
+
+  .grow-2 {
+    flex-grow: 2;
+  }
+
+  .grow-3 {
+    flex-grow: 3;
+  }
+
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+
+  .shrink-1 {
+    flex-shrink: 1;
+  }
+
+  .basis-auto {
+    flex-basis: auto;
+  }
+
+  .basis-0 {
+    flex-basis: 0px;
+  }
+
+  .basis-full {
+    flex-basis: 100%;
+  }
+
+  .basis-half {
+    flex-basis: 50%;
+  }
+
+  .basis-third {
+    flex-basis: 33.333333%;
+  }
+
+  .basis-quarter {
+    flex-basis: 25%;
+  }
+
+  .basis-grid-1 {
+    flex-basis: var(--ui-grid-cell);
+  }
+
+  .basis-grid-2 {
+    flex-basis: calc(var(--ui-grid-cell) * 2);
+  }
+
+  .basis-grid-3 {
+    flex-basis: calc(var(--ui-grid-cell) * 3);
+  }
+
+  .basis-grid-4 {
+    flex-basis: calc(var(--ui-grid-cell) * 4);
+  }
+
+  .basis-grid-6 {
+    flex-basis: calc(var(--ui-grid-cell) * 6);
+  }
+
+  .basis-grid-8 {
+    flex-basis: calc(var(--ui-grid-cell) * 8);
+  }
+
+  .basis-grid-10 {
+    flex-basis: calc(var(--ui-grid-cell) * 10);
+  }
+
+  .basis-grid-12 {
+    flex-basis: calc(var(--ui-grid-cell) * 12);
+  }
+
+  .alignSelf-auto {
+    align-self: auto;
+  }
+
+  .alignSelf-start {
+    align-self: flex-start;
+  }
+
+  .alignSelf-center {
+    align-self: center;
+  }
+
+  .alignSelf-end {
+    align-self: flex-end;
+  }
+
+  .alignSelf-stretch {
+    align-self: stretch;
+  }
+
+  .alignSelf-baseline {
+    align-self: baseline;
+  }
+
+  .order-first {
+    order: -1;
+  }
+
+  .order-last {
+    order: 9999;
+  }
+
+  .order-none,
+  .order-0 {
+    order: 0;
+  }
+
+  .order-1 {
+    order: 1;
+  }
+
+  .order-2 {
+    order: 2;
+  }
+
+  .order-3 {
+    order: 3;
+  }
+
+  .order-4 {
+    order: 4;
+  }
+
+  .order-5 {
+    order: 5;
+  }
+}

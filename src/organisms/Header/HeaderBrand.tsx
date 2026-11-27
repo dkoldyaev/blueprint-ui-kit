@@ -1,9 +1,9 @@
+import { Flex, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './Header.module.css';
-import { Text } from '../../atoms';
 
-export interface HeaderBrandProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface HeaderBrandProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly title?: React.ReactNode;
   readonly subtitle?: React.ReactNode;
   readonly brandIcon?: React.ReactNode;
@@ -20,15 +20,15 @@ export function HeaderBrand({
   ...rest
 }: HeaderBrandProps): React.ReactElement {
   return (
-    <div className={cn(styles.brand, className)} {...rest}>
-      <div className={styles.brandIcon}>
+    <Flex align="center" gap="md" className={cn(styles.brand, className)} {...rest}>
+      <Flex align="center" justify="center" className={styles.brandIcon}>
         {brandIcon !== undefined ? (
           brandIcon
         ) : (
           <span className={styles.blueprintMark} aria-hidden="true" />
         )}
-      </div>
-      <div className={styles.brandText}>
+      </Flex>
+      <Flex direction="column" justify="center" className={styles.brandText}>
         <Text as="h1" variant="mono-label" className={styles.brandTitle}>
           {title}
         </Text>
@@ -37,8 +37,8 @@ export function HeaderBrand({
             {subtitle}
           </Text>
         )}
-      </div>
+      </Flex>
       {children}
-    </div>
+    </Flex>
   );
 }
