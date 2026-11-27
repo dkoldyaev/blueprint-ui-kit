@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# @blueprint/ui-kit // Standalone Design System
+
+Welcome to **`@blueprint/ui-kit`** — a standalone, domain-agnostic React component library built on the 32px Blueprint Architecture Grid.
+
+---
+
+## 1. Core Architectural Principles
+
+1. **Complete Domain Independence**:
+   The UI-Kit contains zero application-specific or business-domain entities. Every component is configured exclusively through universal props (`variant`, `tone`, `size`, `startIcon`, `endIcon`, `accessory`).
+2. **Strict Primitive Composition (Zero Markup Duplication)**:
+   Higher-level components compose foundational primitives (`Text`, `Heading`, `Paragraph`, `Link`, `Icon`, `Badge`, `StatusDot`, `Button`, `Input`, `Checkbox`, `Spinner`) rather than duplicating raw HTML wrappers.
+3. **Canonical Token System (`--ui-*`) & Automated Verification (`check-tokens.mjs`)**:
+   Raw hex/rgb colors, ad-hoc font sizes, and numeric icon sizes are strictly prohibited and enforced by the static token linter on every `pnpm run lint` run.
+4. **Unidirectional Layer Hierarchy (Enforced by `eslint-plugin-boundaries`)**:
+   Internal source folders preserve a strict dependency graph while exposing all UI building blocks under a unified **`Components`** catalog in Storybook:
+   ```
+   tokens -> utils -> hooks -> atoms -> molecules -> organisms -> layouts
+   ```
+
+---
+
+## 2. Internal Architecture Layers
+
+| Layer | Purpose | Exported Modules |
+|---|---|---|
+| **Foundations (`tokens`)** | Canonical `--ui-*` CSS variables & TypeScript token metadata | `COLOR_TOKENS`, `PALETTE_TOKENS`, `TYPOGRAPHY_TOKENS`, `SPACING_TOKENS`, `ICON_SIZE_PX`, `GRID_TOKENS`, `BREAKPOINT_TOKENS` |
+| **Atoms (`src/atoms`)** | Indivisible UI primitives | `Button`, `SortButton`, `Input`, `Textarea`, `Label`, `Text`, `Heading`, `Paragraph`, `Code`, `Kbd`, `Blockquote`, `List`, `OrderedList`, `UnorderedList`, `ListItem`, `Link`, `Badge`, `StatusDot`, `Spinner`, `Skeleton`, `Checkbox`, `Icon` |
+| **Molecules (`src/molecules`)** | Composed primitives with local interaction logic | `FormField`, `SearchBar`, `Select`, `Overlay`, `Tabs`, `Tooltip`, `ButtonGroup`, `AlertBanner`, `ColorPicker`, `EmptyState`, `TokenList`, `FilterBar`, `Stepper`, `SectionHeader`, `Section`, `CollapsibleSection`, `Accordion` |
+| **Organisms (`src/organisms`)** | Complex composite interface blocks | `Modal`, `Drawer`, `Table`, `DataTable`, `Card`, `Header`, `Form`, `TagsList`, `ReportAccordion` |
+| **Layouts (`src/layouts`)** | Page shells snapped to the 32px Blueprint Grid | `PageLayout`, `DashboardLayout` |
+| **Hooks (`src/hooks`)** | Reusable UI and grid behavior hooks | `useBlueprintGrid`, `useGridScroll`, `useDisclosure`, `useControllableState`, `useDebounce`, `useMediaQuery`, `useClickOutside`, `useFocusTrap`, `useKeyboardNavigation`, `useForm`, `useCopyToClipboard`, `useId` |
