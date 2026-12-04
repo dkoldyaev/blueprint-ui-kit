@@ -1,4 +1,4 @@
-import { Button, type ButtonVariant, Flex } from '../../atoms';
+import { Button, type ButtonVariant, Flex, FlexProps } from '../../atoms';
 import React, { forwardRef } from 'react';
 import { AlertBanner } from '../../molecules';
 import { cn } from '../../utils';
@@ -14,6 +14,7 @@ export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   readonly submitDisabled?: boolean;
   readonly submitVariant?: ButtonVariant;
   readonly footer?: React.ReactNode;
+  readonly gap?: FlexProps['gap'];
 }
 
 /**
@@ -32,6 +33,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
     footer,
     className,
     children,
+    gap = 'grid',
     ...rest
   },
   ref,
@@ -48,7 +50,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         <AlertBanner tone="success">{successMessage}</AlertBanner>
       )}
 
-      <Flex direction="column" gap="none" fullWidth className={styles.fields}>
+      <Flex direction="column" gap={gap} fullWidth className={styles.fields}>
         {children}
       </Flex>
 
