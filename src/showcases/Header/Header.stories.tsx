@@ -5,7 +5,7 @@ import layoutStyles from '../../stories/StoryLayout.module.css';
 import { SearchBar } from '../../molecules';
 
 const meta: Meta<typeof Header> = {
-  title: 'Components/Header/Header',
+  title: 'Showcases/Header/Header',
   component: Header,
   tags: ['autodocs'],
   parameters: {

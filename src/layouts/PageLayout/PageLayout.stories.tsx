@@ -1,8 +1,9 @@
 import { Button, Text } from '../../atoms';
-import { Card, Header } from '../../organisms';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PageLayout, type PageLayoutProps } from './PageLayout';
 import { AlertBanner } from '../../molecules';
+import { Card } from '../../organisms';
+import { Header } from '../../showcases';
 import React from 'react';
 
 const BANNER_MAP = {

@@ -1,10 +1,9 @@
 import { Badge, Flex, Text } from '../../atoms';
 import { FilterBarReset, type FilterBarResetProps } from './FilterBarReset';
-import { Select, type SelectOption } from '../Select';
+import { Select, type SelectOption, TokenList } from '../../molecules';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './FilterBar.module.css';
-import { TokenList } from '../TokenList';
 
 export { FilterBarReset, type FilterBarResetProps };
 

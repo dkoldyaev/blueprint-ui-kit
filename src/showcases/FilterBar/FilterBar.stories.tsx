@@ -14,7 +14,7 @@ const SAMPLE_TAGS = [
 ] as const;
 
 const meta: Meta<typeof FilterBar> = {
-  title: 'Components/FilterBar/FilterBar',
+  title: 'Showcases/FilterBar/FilterBar',
   component: FilterBar,
   tags: ['autodocs'],
   parameters: {

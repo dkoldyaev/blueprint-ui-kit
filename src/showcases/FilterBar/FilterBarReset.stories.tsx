@@ -4,7 +4,7 @@ import layoutStyles from '../../stories/StoryLayout.module.css';
 import { Text } from '../../atoms';
 
 const meta: Meta<typeof FilterBarReset> = {
-  title: 'Components/FilterBar/FilterBarReset',
+  title: 'Showcases/FilterBar/FilterBarReset',
   component: FilterBarReset,
   tags: ['autodocs'],
   parameters: {

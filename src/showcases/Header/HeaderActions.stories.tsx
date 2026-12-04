@@ -4,7 +4,7 @@ import layoutStyles from '../../stories/StoryLayout.module.css';
 import { Text } from '../../atoms';
 
 const meta: Meta<typeof HeaderActions> = {
-  title: 'Components/Header/HeaderActions',
+  title: 'Showcases/Header/HeaderActions',
   component: HeaderActions,
   tags: ['autodocs'],
   parameters: {

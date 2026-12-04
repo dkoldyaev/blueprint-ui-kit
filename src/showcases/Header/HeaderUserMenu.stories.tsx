@@ -4,7 +4,7 @@ import layoutStyles from '../../stories/StoryLayout.module.css';
 import { Text } from '../../atoms';
 
 const meta: Meta<typeof HeaderUserMenu> = {
-  title: 'Components/Header/HeaderUserMenu',
+  title: 'Showcases/Header/HeaderUserMenu',
   component: HeaderUserMenu,
   tags: ['autodocs'],
   parameters: {

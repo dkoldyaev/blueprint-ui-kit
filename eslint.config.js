@@ -32,6 +32,7 @@ export default [
         { type: 'ui-molecules', pattern: 'src/molecules/**' },
         { type: 'ui-organisms', pattern: 'src/organisms/**' },
         { type: 'ui-layouts', pattern: 'src/layouts/**' },
+        { type: 'ui-showcases', pattern: 'src/showcases/**' },
         { type: 'ui-entry', pattern: 'src', partialMatch: false },
       ],
     },
@@ -88,6 +89,19 @@ export default [
                 'ui-molecules',
                 'ui-organisms',
                 'ui-layouts',
+              ]),
+            },
+            {
+              from: { element: { type: 'ui-showcases' } },
+              allow: allowTargets([
+                'ui-tokens',
+                'ui-utils',
+                'ui-hooks',
+                'ui-atoms',
+                'ui-molecules',
+                'ui-organisms',
+                'ui-layouts',
+                'ui-showcases',
               ]),
             },
             {

@@ -14,12 +14,6 @@ export {
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { TokenList, type TokenListProps } from './TokenList';
 export {
-  FilterBar,
-  type FilterBarProps,
-  type FilterBarSelectConfig,
-  type FilterBarTagItem,
-} from './FilterBar';
-export {
   Stepper,
   type StepperProps,
   StepperItem,

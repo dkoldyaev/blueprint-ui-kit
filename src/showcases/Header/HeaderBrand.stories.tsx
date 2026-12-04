@@ -10,7 +10,7 @@ const BRAND_ICON_MAP = {
 } as const;
 
 const meta: Meta<typeof HeaderBrand> = {
-  title: 'Components/Header/HeaderBrand',
+  title: 'Showcases/Header/HeaderBrand',
   component: HeaderBrand,
   tags: ['autodocs'],
   parameters: {

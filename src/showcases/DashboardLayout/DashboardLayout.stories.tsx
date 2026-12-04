@@ -1,10 +1,12 @@
 import { Badge, Button, StatusDot, Text } from '../../atoms';
-import { Card, Header, Table, TableBody, TableCell, TableCol, TableHeader } from '../../organisms';
+import { Card, Table, TableBody, TableCell, TableCol, TableHeader } from '../../organisms';
 import { DashboardLayout, type DashboardLayoutProps } from './DashboardLayout';
-import { FilterBar, SearchBar } from '../../molecules';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React, { useState } from 'react';
+import { FilterBar } from '../FilterBar';
+import { Header } from '../Header';
 import layoutStyles from '../../stories/StoryLayout.module.css';
+import { SearchBar } from '../../molecules';
 
 const TOOLBAR_MAP = {
   none: undefined,
@@ -57,7 +59,7 @@ const FOOTER_MAP = {
 } as const;
 
 const meta: Meta<typeof DashboardLayout> = {
-  title: 'Layouts/DashboardLayout',
+  title: 'Showcases/DashboardLayout',
   component: DashboardLayout,
   tags: ['autodocs'],
   parameters: {
