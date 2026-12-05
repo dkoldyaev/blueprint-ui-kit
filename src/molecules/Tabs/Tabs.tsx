@@ -8,6 +8,7 @@ import { useBlueprintGrid } from '../../hooks';
 export interface TabItem {
   readonly value: string;
   readonly label: React.ReactNode;
+  readonly ariaLabel?: string;
   readonly accessory?: React.ReactNode;
   readonly icon?: React.ReactNode;
   readonly disabled?: boolean;
@@ -66,21 +67,22 @@ export function Tabs({
             disabled={item.disabled}
             data-bp-snap-width=""
             className={cn(styles.trigger, item.align === 'right' && styles.alignRight)}
+            aria-label={item.ariaLabel}
             onClick={() => {
               if (!item.disabled && onValueChange !== undefined) {
                 onValueChange(item.value);
               }
             }}
           >
-            {item.icon !== undefined && (
+            {item.icon && (
               <span className={styles.iconSlot} aria-hidden="true">
                 {item.icon}
               </span>
             )}
-            <Text as="span" variant="mono" className={styles.tabLabel}>
+            {item.label && <Text as="span" variant="mono" className={styles.tabLabel}>
               {item.label}
-            </Text>
-            {item.accessory !== undefined && (
+            </Text>}
+            {item.accessory && (
               <span className={styles.countBadge}>{item.accessory}</span>
             )}
           </TabsPrimitive.Trigger>
