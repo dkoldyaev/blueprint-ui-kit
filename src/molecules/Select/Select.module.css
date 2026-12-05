@@ -14,7 +14,14 @@
     color: var(--ui-text-primary);
     background-color: var(--ui-bg-surface);
     border: 0;
-    box-shadow: inset 0 0 0 1px var(--ui-border-strong);
+    /*
+     * Grid-aligned border, same scheme as Button/Input: top/left inside the box,
+     * right/bottom on the next grid line. States only swap --bp-select-border.
+     */
+    --bp-select-border: var(--ui-border-strong);
+    --bp-select-border-shadow:
+      inset 1px 1px 0 0 var(--bp-select-border), 1px 1px 0 0 var(--bp-select-border);
+    box-shadow: var(--bp-select-border-shadow);
     border-radius: var(--ui-radius-none);
     cursor: pointer;
     box-sizing: border-box;
@@ -24,15 +31,14 @@
   }
 
   .trigger:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 1px var(--ui-text-secondary);
+    --bp-select-border: var(--ui-text-secondary);
   }
 
   .trigger:focus,
   .trigger:focus-visible {
     outline: none;
-    box-shadow:
-      inset 0 0 0 1px var(--ui-border-focus),
-      var(--ui-shadow-glow-primary);
+    --bp-select-border: var(--ui-border-focus);
+    box-shadow: var(--bp-select-border-shadow), var(--ui-shadow-glow-primary);
   }
 
   .trigger[data-disabled] {
@@ -45,7 +51,7 @@
   }
 
   .invalid {
-    box-shadow: inset 0 0 0 1px var(--ui-danger);
+    --bp-select-border: var(--ui-danger);
     background-color: var(--ui-danger-subtle);
   }
 
