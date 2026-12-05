@@ -108,7 +108,7 @@ describe('ui-kit hooks', () => {
         removeEventListener: vi.fn(),
       }));
 
-      const { result } = renderHook(() => useMediaQuery({ mobile: '1-col', desktop: '4-col' }));
+      const { result } = renderHook(() => useMediaQuery('4-col', { mobile: '1-col' }));
       expect(result.current).toBe('1-col');
 
       act(() => {

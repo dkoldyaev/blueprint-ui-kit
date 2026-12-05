@@ -3,15 +3,43 @@ import { useEffect, useState } from 'react';
 export interface UseMediaQueryBreakpoints<T> {
   readonly mobile?: T;
   readonly tablet?: T;
-  readonly desktop: T;
+  readonly desktop?: T;
   readonly wide?: T;
+}
+
+type Breakpoint = 'mobile' | 'tablet' | 'desktop' | 'wide';
+
+const MOBILE_QUERY = '(max-width: 767px)';
+const TABLET_QUERY = '(min-width: 768px) and (max-width: 1023px)';
+const WIDE_QUERY = '(min-width: 1440px)';
+
+function canMatchMedia(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+}
+
+function getBreakpoint(): Breakpoint | null {
+  if (!canMatchMedia()) {
+    return null;
+  }
+  if (window.matchMedia(MOBILE_QUERY).matches) {
+    return 'mobile';
+  }
+  if (window.matchMedia(TABLET_QUERY).matches) {
+    return 'tablet';
+  }
+  if (window.matchMedia(WIDE_QUERY).matches) {
+    return 'wide';
+  }
+  return 'desktop';
 }
 
 /**
  * Responsive media query hook on the Blueprint design system grid.
  *
+ * @param defaultValue - Fallback value if no breakpoint value matches, and before the
+ *                       viewport is measured (SSR and the first client render).
  * @param config - Object defining values per breakpoint (`mobile`, `tablet`, `desktop`, `wide`).
- *                 `desktop` is required and serves as the baseline/fallback value.
+ *                 All keys are optional; `wide` falls back to `desktop` when omitted.
  *
  * Breakpoints:
  * - mobile: < 768px
@@ -21,66 +49,38 @@ export interface UseMediaQueryBreakpoints<T> {
  *
  * @example
  * ```tsx
- * const columns = useMediaQuery({ mobile: 1, tablet: 2, desktop: 4 });
+ * const columns = useMediaQuery(4, { mobile: 1, tablet: 2 });
  * ```
  */
-export function useMediaQuery<T>(config: UseMediaQueryBreakpoints<T>): T {
-  const getBreakpoint = (): 'mobile' | 'tablet' | 'wide' | 'desktop' => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return 'desktop';
-    }
-
-    if (config.mobile !== undefined && window.matchMedia('(max-width: 767px)').matches) {
-      return 'mobile';
-    }
-    if (
-      config.tablet !== undefined &&
-      window.matchMedia('(min-width: 768px) and (max-width: 1023px)').matches
-    ) {
-      return 'tablet';
-    }
-    if (config.wide !== undefined && window.matchMedia('(min-width: 1440px)').matches) {
-      return 'wide';
-    }
-    return 'desktop';
-  };
-
-  const [activeBreakpoint, setActiveBreakpoint] = useState<
-    'mobile' | 'tablet' | 'wide' | 'desktop'
-  >(() => getBreakpoint());
+export function useMediaQuery<T>(defaultValue: T, config: UseMediaQueryBreakpoints<T>): T {
+  const [breakpoint, setBreakpoint] = useState<Breakpoint | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    if (!canMatchMedia()) {
       return undefined;
     }
 
-    const queries: { name: 'mobile' | 'tablet' | 'wide'; mql: MediaQueryList }[] = [
-      { name: 'mobile', mql: window.matchMedia('(max-width: 767px)') },
-      { name: 'tablet', mql: window.matchMedia('(min-width: 768px) and (max-width: 1023px)') },
-      { name: 'wide', mql: window.matchMedia('(min-width: 1440px)') },
-    ];
+    const mqls = [MOBILE_QUERY, TABLET_QUERY, WIDE_QUERY].map((query) => window.matchMedia(query));
+    const update = () => setBreakpoint(getBreakpoint());
 
-    const updateMatches = () => {
-      setActiveBreakpoint(getBreakpoint());
-    };
-
-    queries.forEach(({ mql }) => mql.addEventListener('change', updateMatches));
-    updateMatches();
+    mqls.forEach((mql) => mql.addEventListener('change', update));
+    update();
 
     return () => {
-      queries.forEach(({ mql }) => mql.removeEventListener('change', updateMatches));
+      mqls.forEach((mql) => mql.removeEventListener('change', update));
     };
-  }, [config.mobile, config.tablet, config.desktop, config.wide]);
+  }, []);
 
-  if (activeBreakpoint === 'mobile' && config.mobile !== undefined) {
-    return config.mobile;
+  switch (breakpoint) {
+    case 'mobile':
+      return config.mobile ?? defaultValue;
+    case 'tablet':
+      return config.tablet ?? defaultValue;
+    case 'wide':
+      return config.wide ?? config.desktop ?? defaultValue;
+    case 'desktop':
+      return config.desktop ?? defaultValue;
+    default:
+      return defaultValue;
   }
-  if (activeBreakpoint === 'tablet' && config.tablet !== undefined) {
-    return config.tablet;
-  }
-  if (activeBreakpoint === 'wide' && config.wide !== undefined) {
-    return config.wide;
-  }
-
-  return config.desktop;
 }

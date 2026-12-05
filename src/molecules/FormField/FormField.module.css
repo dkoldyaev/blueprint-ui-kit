@@ -19,7 +19,6 @@
     display: flex;
     align-items: center;
     min-height: var(--ui-grid-cell);
-    line-height: var(--ui-grid-cell);
     margin: 0;
   }
 
