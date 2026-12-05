@@ -31,7 +31,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --no-open --ci",
-    "storybook:build": "storybook build"
+    "storybook:build": "storybook build",
+    "prepare": "husky"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -62,12 +63,18 @@
     "@vitejs/plugin-react": "^6.1.0",
     "eslint": "^10.14.0",
     "eslint-plugin-boundaries": "^7.4.2",
+    "husky": "^9.1.7",
     "jsdom": "^31.0.0",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "storybook": "^10.6.7",
     "typescript": "^6.0.3",
     "vite": "^8.2.2",
     "vitest": "^5.1.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,css,json}": "prettier --write --ignore-unknown"
   }
 }
