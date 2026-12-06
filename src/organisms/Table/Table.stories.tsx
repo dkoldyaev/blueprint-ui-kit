@@ -34,11 +34,13 @@ const meta: Meta<typeof Table> = {
     layout: {
       control: 'inline-radio',
       options: ['columns', 'rows'],
-      description: 'Layout direction: `columns` (horizontal board columns) or `rows` (vertical data rows).',
+      description:
+        'Layout direction: `columns` (horizontal board columns) or `rows` (vertical data rows).',
     },
     fluidColumns: {
       control: 'boolean',
-      description: 'When `layout="columns"`, stretches child `<TableCol>` columns across the available width.',
+      description:
+        'When `layout="columns"`, stretches child `<TableCol>` columns across the available width.',
     },
     quantizeColumns: {
       control: 'boolean',
@@ -47,7 +49,8 @@ const meta: Meta<typeof Table> = {
     },
     minColGridUnits: {
       control: { type: 'number', min: 6, max: 16, step: 1 },
-      description: 'Minimum column width in 32px grid cells when `quantizeColumns={true}` (defaults to `8` = 256px).',
+      description:
+        'Minimum column width in 32px grid cells when `quantizeColumns={true}` (defaults to `8` = 256px).',
     },
     snapScroll: {
       control: 'boolean',
@@ -161,10 +164,18 @@ export const Base: Story = {
               </TableHeader>
               <TableBody scrollable snapScroll padding="sm" gap="sm">
                 <TableCell padding="none">
-                  <Card title="Metrics Aggregation Service" subtitle="Observability • eu-west-1" tone="success" />
+                  <Card
+                    title="Metrics Aggregation Service"
+                    subtitle="Observability • eu-west-1"
+                    tone="success"
+                  />
                 </TableCell>
                 <TableCell padding="none">
-                  <Card title="Realtime Event Router" subtitle="Core Messaging • Multi-AZ" tone="warning" />
+                  <Card
+                    title="Realtime Event Router"
+                    subtitle="Core Messaging • Multi-AZ"
+                    tone="warning"
+                  />
                 </TableCell>
               </TableBody>
             </TableCol>

@@ -71,7 +71,8 @@ export const Base: Story = {
           Skeleton — Animated content loading placeholder (All Controls)
         </Text>
         <Text variant="caption" tone="secondary">
-          Renders an aria-hidden=&quot;true&quot; placeholder to prevent Cumulative Layout Shift (CLS) while asynchronous data loads.
+          Renders an aria-hidden=&quot;true&quot; placeholder to prevent Cumulative Layout Shift
+          (CLS) while asynchronous data loads.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -113,7 +114,8 @@ export const PropVariantAll: Story = {
           {ALL_VARIANTS.map((v) => (
             <div key={v} className={layoutStyles.box}>
               <Text variant="mono" size="xs" tone="secondary">
-                variant=&quot;{v}&quot; (width=&quot;{args.width}&quot;, height=&quot;{args.height}&quot;)
+                variant=&quot;{v}&quot; (width=&quot;{args.width}&quot;, height=&quot;{args.height}
+                &quot;)
               </Text>
               <Skeleton variant={v} width={args.width} height={args.height} animated />
             </div>
@@ -135,8 +137,7 @@ export const PropVariantSingle: Story = {
     },
     docs: {
       description: {
-        story:
-          'Interactive single skeleton block with only the `variant` control.',
+        story: 'Interactive single skeleton block with only the `variant` control.',
       },
     },
   },
@@ -147,7 +148,8 @@ export const PropVariantSingle: Story = {
           variant — Single Block (Control: variant)
         </Text>
         <Text variant="caption" tone="secondary">
-          Switch variant (&quot;text&quot; | &quot;rect&quot; | &quot;circle&quot; | &quot;chip&quot;) in Controls:
+          Switch variant (&quot;text&quot; | &quot;rect&quot; | &quot;circle&quot; |
+          &quot;chip&quot;) in Controls:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -181,7 +183,8 @@ export const PropDimensionsAcrossVariants: Story = {
           width &amp; height (Controls: width, height)
         </Text>
         <Text variant="caption" tone="secondary">
-          Two controls (width and height) regulate dimensions across all shape variants simultaneously:
+          Two controls (width and height) regulate dimensions across all shape variants
+          simultaneously:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -189,7 +192,8 @@ export const PropDimensionsAcrossVariants: Story = {
           {ALL_VARIANTS.map((v) => (
             <div key={v} className={layoutStyles.stackSm}>
               <Text variant="mono" size="2xs" tone="muted">
-                &lt;Skeleton variant=&quot;{v}&quot; width=&quot;{args.width}&quot; height=&quot;{args.height}&quot; /&gt;
+                &lt;Skeleton variant=&quot;{v}&quot; width=&quot;{args.width}&quot; height=&quot;
+                {args.height}&quot; /&gt;
               </Text>
               <Skeleton variant={v} width={args.width} height={args.height} animated />
             </div>
@@ -297,8 +301,7 @@ export const PropAnimated: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `animated` prop with a single boolean `animated` control.',
+        story: 'Demonstrates the `animated` prop with a single boolean `animated` control.',
       },
     },
   },

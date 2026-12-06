@@ -63,7 +63,13 @@ export function AlertBanner({
     >
       <Flex align="center" gap="md" flex="1" minWidthZero className={styles.body}>
         <Icon icon={IconComponent} size="md" className={styles.icon} />
-        <Flex direction="column" justify="center" gap="2xs" minWidthZero className={styles.textStack}>
+        <Flex
+          direction="column"
+          justify="center"
+          gap="2xs"
+          minWidthZero
+          className={styles.textStack}
+        >
           {title !== undefined && (
             <Text as="div" variant="mono-label" tone="primary">
               {title}

@@ -28,7 +28,8 @@ const meta: Meta<typeof TagsListInput> = {
   argTypes: {
     separator: {
       control: 'text',
-      description: 'Delimiter character that immediately commits preceding text to `onCommit` when typed.',
+      description:
+        'Delimiter character that immediately commits preceding text to `onCommit` when typed.',
     },
     placeholder: {
       control: 'text',

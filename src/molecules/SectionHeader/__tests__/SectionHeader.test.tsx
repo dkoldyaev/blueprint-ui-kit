@@ -12,7 +12,10 @@ describe('SectionHeader molecule', () => {
 
   it('renders leading icon slot with custom element', () => {
     const { container } = render(
-      <SectionHeader title="Executive Summary" icon={<Icon icon={Sparkles} size="sm" tone="success" />} />,
+      <SectionHeader
+        title="Executive Summary"
+        icon={<Icon icon={Sparkles} size="sm" tone="success" />}
+      />,
     );
     expect(screen.getByText('Executive Summary')).toBeTruthy();
     expect(container.querySelector('svg')).toBeTruthy();

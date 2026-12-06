@@ -73,7 +73,8 @@ const meta: Meta<typeof Flex> = {
     },
     inline: {
       control: 'boolean',
-      description: 'Switches between `display: flex` (`false`) and `display: inline-flex` (`true`).',
+      description:
+        'Switches between `display: flex` (`false`) and `display: inline-flex` (`true`).',
     },
     direction: {
       control: 'inline-radio',
@@ -331,7 +332,8 @@ export const Wrap: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          wrap (boolean | &quot;nowrap&quot; | &quot;wrap&quot; | &quot;wrap-reverse&quot;) — Controls: [wrap]
+          wrap (boolean | &quot;nowrap&quot; | &quot;wrap&quot; | &quot;wrap-reverse&quot;) —
+          Controls: [wrap]
         </Text>
         <Text variant="caption" tone="secondary">
           Toggle wrap between true, false, and wrap-reverse inside a narrow 320px container:

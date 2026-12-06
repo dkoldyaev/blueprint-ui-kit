@@ -48,7 +48,8 @@ const meta: Meta<typeof Form> = {
     },
     isSubmitting: {
       control: 'boolean',
-      description: 'Enables the `loading` spinner on the submit button and disables the cancel button.',
+      description:
+        'Enables the `loading` spinner on the submit button and disables the cancel button.',
     },
     submitDisabled: {
       control: 'boolean',
@@ -92,11 +93,7 @@ function InteractiveFormDemo(args: React.ComponentProps<typeof Form>): React.Rea
         >
           <FormField label="COLUMN TITLE" required>
             {(a11yProps) => (
-              <Input
-                {...a11yProps}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-              />
+              <Input {...a11yProps} value={title} onChange={(e) => setTitle(e.target.value)} />
             )}
           </FormField>
           <FormField label="ACCENT COLOR">

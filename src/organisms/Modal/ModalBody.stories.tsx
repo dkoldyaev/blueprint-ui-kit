@@ -37,11 +37,13 @@ const meta: Meta<typeof ModalBody> = {
     },
     scrollable: {
       control: 'boolean',
-      description: 'Enables vertical scrolling (`overflow-y: auto`) and sets `data-bp-scroller="true"`.',
+      description:
+        'Enables vertical scrolling (`overflow-y: auto`) and sets `data-bp-scroller="true"`.',
     },
     snapScroll: {
       control: 'boolean',
-      description: 'When `scrollable={true}`, smoothly snaps the scroll offset to the nearest 32px grid step.',
+      description:
+        'When `scrollable={true}`, smoothly snaps the scroll offset to the nearest 32px grid step.',
     },
   },
 };

@@ -52,7 +52,8 @@ export const Base: Story = {
           UnorderedList — Bulleted list (&lt;ul&gt;)
         </Text>
         <Text variant="caption" tone="secondary">
-          Semantic &lt;ul&gt; list supporting default bullets or custom icons inside child &lt;ListItem&gt; elements.
+          Semantic &lt;ul&gt; list supporting default bullets or custom icons inside child
+          &lt;ListItem&gt; elements.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -77,8 +78,7 @@ export const PropSpacing: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `spacing` prop with a single `spacing` control.',
+        story: 'Demonstrates the `spacing` prop with a single `spacing` control.',
       },
     },
   },

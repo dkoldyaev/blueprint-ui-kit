@@ -52,7 +52,8 @@ const meta: Meta<typeof Overlay> = {
     },
     offsetPx: {
       control: { type: 'number', min: 0, max: 32, step: 2 },
-      description: 'Distance in pixels from the anchor element (`anchorRef`) when using Floating UI.',
+      description:
+        'Distance in pixels from the anchor element (`anchorRef`) when using Floating UI.',
     },
     backdrop: {
       control: 'boolean',
@@ -155,7 +156,8 @@ function AnchoredOverlayDemo(args: OverlayProps): React.ReactElement {
           anchorRef &amp; offsetPx — Controls: [placement, offsetPx]
         </Text>
         <Text variant="caption" tone="secondary">
-          When anchorRef is passed, the overlay positions itself relative to the trigger button with offsetPx ({args.offsetPx}px).
+          When anchorRef is passed, the overlay positions itself relative to the trigger button with
+          offsetPx ({args.offsetPx}px).
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

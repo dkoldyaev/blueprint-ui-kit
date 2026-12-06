@@ -42,7 +42,8 @@ const meta: Meta<typeof FilterBar> = {
     },
     tags: {
       control: 'object',
-      description: 'Array of `FilterBarTagItem` objects (`label`, `count`) for quick click filtering.',
+      description:
+        'Array of `FilterBarTagItem` objects (`label`, `count`) for quick click filtering.',
     },
     selectedTags: {
       control: 'object',
@@ -96,7 +97,8 @@ function InteractiveFilterBarDemo(args: FilterBarProps): React.ReactElement {
           FilterBar — Combined filtering toolbar (Selects + Tags + Reset)
         </Text>
         <Text variant="caption" tone="secondary">
-          Select a dropdown filter or click tag chips. When any filter is active, the reset trigger appears on the right.
+          Select a dropdown filter or click tag chips. When any filter is active, the reset trigger
+          appears on the right.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -198,7 +200,11 @@ export const PropResetAndActionsSlot: Story = {
       hasActiveFilters={args.hasActiveFilters}
       resetLabel={args.resetLabel}
       actionsSlot={
-        <Button variant="secondary" size="sm" startIcon={<Icon icon={SlidersHorizontal} size="xs" />}>
+        <Button
+          variant="secondary"
+          size="sm"
+          startIcon={<Icon icon={SlidersHorizontal} size="xs" />}
+        >
           More Filters
         </Button>
       }

@@ -74,8 +74,7 @@ export const PropChildren: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `children` prop with a single `children` control.',
+        story: 'Demonstrates the `children` prop with a single `children` control.',
       },
     },
   },

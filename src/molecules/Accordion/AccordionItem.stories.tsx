@@ -23,8 +23,7 @@ const meta: Meta<typeof AccordionItemComponent> = {
   args: {
     id: 'demo-item',
     title: 'Verified experience building React 19 component libraries',
-    content:
-      'Detailed verification notes quantized to the 32px Blueprint Grid.',
+    content: 'Detailed verification notes quantized to the 32px Blueprint Grid.',
     actionLabel: 'Details',
     bullet: true,
     disabled: false,

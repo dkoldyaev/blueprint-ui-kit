@@ -66,7 +66,8 @@ const meta: Meta<typeof TagsList> = {
     },
     separator: {
       control: 'text',
-      description: 'Delimiter character that immediately splits and commits typed tags (defaults to `","`).',
+      description:
+        'Delimiter character that immediately splits and commits typed tags (defaults to `","`).',
     },
     variant: {
       control: 'select',
@@ -123,7 +124,8 @@ function ControlledTagsList(args: TagsListProps): React.ReactElement {
           TagsList — Editable tag and token collection ({tags.length})
         </Text>
         <Text variant="caption" tone="secondary">
-          Type a new tag followed by a comma or Enter, or remove an existing tag by clicking its close button.
+          Type a new tag followed by a comma or Enter, or remove an existing tag by clicking its
+          close button.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

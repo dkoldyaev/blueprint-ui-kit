@@ -63,7 +63,8 @@ const meta: Meta<typeof Badge> = {
     variant: {
       control: 'select',
       options: ALL_VARIANTS,
-      description: 'Visual style variant (`subtle`, `solid`, `outline`, `chip`, `counter`, `ghost`).',
+      description:
+        'Visual style variant (`subtle`, `solid`, `outline`, `chip`, `counter`, `ghost`).',
     },
     size: {
       control: 'inline-radio',
@@ -84,7 +85,8 @@ const meta: Meta<typeof Badge> = {
     },
     interactive: {
       control: 'boolean',
-      description: 'Enables interactive button behavior (`role="button"`, `tabIndex=0`, hover feedback).',
+      description:
+        'Enables interactive button behavior (`role="button"`, `tabIndex=0`, hover feedback).',
     },
     active: {
       control: 'boolean',
@@ -92,7 +94,8 @@ const meta: Meta<typeof Badge> = {
     },
     removeLabel: {
       control: 'text',
-      description: 'Accessible `aria-label` for the remove action button when `onRemove` is provided.',
+      description:
+        'Accessible `aria-label` for the remove action button when `onRemove` is provided.',
     },
     children: {
       control: 'text',

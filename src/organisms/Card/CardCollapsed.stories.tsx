@@ -30,7 +30,10 @@ const meta: Meta<typeof CardCollapsed> = {
     isLoading: false,
   },
   argTypes: {
-    overline: { control: 'text', description: 'Category or service name displayed before the `/` slash.' },
+    overline: {
+      control: 'text',
+      description: 'Category or service name displayed before the `/` slash.',
+    },
     overlineHref: { control: 'text', description: 'External link URL for `overline`.' },
     title: { control: 'text', description: 'Card title displayed after the `/` slash.' },
     tone: {
@@ -49,10 +52,19 @@ const meta: Meta<typeof CardCollapsed> = {
       description: 'Semantic color tone of the left indicator bar.',
     },
     selected: { control: 'boolean', description: 'Highlights the card as selected.' },
-    interactive: { control: 'boolean', description: 'Enables hover styling and keyboard focus (`tabIndex={0}`).' },
-    selectable: { control: 'boolean', description: 'Displays a selection checkbox to the left of `overline`.' },
+    interactive: {
+      control: 'boolean',
+      description: 'Enables hover styling and keyboard focus (`tabIndex={0}`).',
+    },
+    selectable: {
+      control: 'boolean',
+      description: 'Displays a selection checkbox to the left of `overline`.',
+    },
     checked: { control: 'boolean', description: 'Checked state of the checkbox.' },
-    isLoading: { control: 'boolean', description: 'Renders the single-line `<CardCollapsedLoading>` skeleton.' },
+    isLoading: {
+      control: 'boolean',
+      description: 'Renders the single-line `<CardCollapsedLoading>` skeleton.',
+    },
   },
 };
 
@@ -104,7 +116,8 @@ export const ToneAll: Story = {
     controls: { include: ['title'] },
     docs: {
       description: {
-        story: 'Showcase of compact cards across semantic `tone` values. Only the `title` control is active.',
+        story:
+          'Showcase of compact cards across semantic `tone` values. Only the `title` control is active.',
       },
     },
   },

@@ -37,7 +37,8 @@ const meta: Meta<typeof Section> = {
     },
     divider: {
       control: 'boolean',
-      description: 'Renders a bottom separator line (`--ui-border-subtle`) between adjacent sections.',
+      description:
+        'Renders a bottom separator line (`--ui-border-subtle`) between adjacent sections.',
     },
     bordered: {
       control: 'boolean',

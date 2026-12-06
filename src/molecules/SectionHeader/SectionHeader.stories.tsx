@@ -104,7 +104,8 @@ const meta: Meta<typeof SectionHeader> = {
     variant: {
       control: 'inline-radio',
       options: ['mono', 'sans'],
-      description: 'Typography variant (`mono` — technical uppercase, `sans` — standard sans-serif).',
+      description:
+        'Typography variant (`mono` — technical uppercase, `sans` — standard sans-serif).',
     },
     as: {
       control: 'inline-radio',
@@ -135,7 +136,8 @@ const meta: Meta<typeof SectionHeader> = {
     },
     collapsible: {
       control: 'boolean',
-      description: 'Turns the header into an interactive collapse trigger (`role="button"` with chevron).',
+      description:
+        'Turns the header into an interactive collapse trigger (`role="button"` with chevron).',
     },
     open: {
       control: 'boolean',
@@ -320,7 +322,8 @@ export const CollapsibleAndOpen: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          collapsible, open, expandLabel &amp; collapseLabel — Controls: [collapsible, open, expandLabel, collapseLabel]
+          collapsible, open, expandLabel &amp; collapseLabel — Controls: [collapsible, open,
+          expandLabel, collapseLabel]
         </Text>
         <Text variant="caption" tone="secondary">
           Toggle open in the Controls panel to preview the chevron rotation and label change:

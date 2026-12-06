@@ -30,14 +30,28 @@ export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  * Supports attached (seamless joined controls with overlapping borders) and detached layouts.
  */
 export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
-  { variant = 'attached', fullWidth = false, role = 'group', className, children, vertical, ...rest },
+  {
+    variant = 'attached',
+    fullWidth = false,
+    role = 'group',
+    className,
+    children,
+    vertical,
+    ...rest
+  },
   ref,
 ) {
   return (
     <div
       ref={ref}
       role={role}
-      className={cn(styles.buttonGroup, styles[variant], fullWidth && styles.fullWidth, vertical && styles.vertical, className)}
+      className={cn(
+        styles.buttonGroup,
+        styles[variant],
+        fullWidth && styles.fullWidth,
+        vertical && styles.vertical,
+        className,
+      )}
       {...rest}
     >
       {children}

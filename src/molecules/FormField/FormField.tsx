@@ -92,7 +92,14 @@ export function FormField({
         </Text>
       )}
       {!hasError && hasHint && (
-        <Text id={hintId} as="div" variant="caption" tone="muted" lineHeight="auto" className={styles.hint}>
+        <Text
+          id={hintId}
+          as="div"
+          variant="caption"
+          tone="muted"
+          lineHeight="auto"
+          className={styles.hint}
+        >
           {hint}
         </Text>
       )}

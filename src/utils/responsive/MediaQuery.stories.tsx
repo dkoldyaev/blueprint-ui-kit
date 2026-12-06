@@ -139,7 +139,8 @@ export const MobileAndTablet: Story = {
           mobile &amp; tablet — Controls: [mobile, tablet]
         </Text>
         <Text variant="caption" tone="secondary">
-          Select none for tablet in the Controls panel to verify the desktop fallback starting at 768px:
+          Select none for tablet in the Controls panel to verify the desktop fallback starting at
+          768px:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

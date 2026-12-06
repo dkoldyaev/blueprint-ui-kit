@@ -27,15 +27,21 @@ describe('Accordion molecule', () => {
 
   it('toggles item content when clicking row header', () => {
     render(<Accordion items={items} />);
-    expect(screen.queryByText('Strict configuration validation across all runtime services.')).toBeNull();
+    expect(
+      screen.queryByText('Strict configuration validation across all runtime services.'),
+    ).toBeNull();
 
     const row = screen.getByText('Zero Implicit Fallbacks Architecture');
     fireEvent.click(row);
 
-    expect(screen.getByText('Strict configuration validation across all runtime services.')).toBeTruthy();
+    expect(
+      screen.getByText('Strict configuration validation across all runtime services.'),
+    ).toBeTruthy();
 
     fireEvent.click(row);
-    expect(screen.queryByText('Strict configuration validation across all runtime services.')).toBeNull();
+    expect(
+      screen.queryByText('Strict configuration validation across all runtime services.'),
+    ).toBeNull();
   });
 
   it('calls onToggleItem callback when item state changes', () => {
@@ -48,8 +54,12 @@ describe('Accordion molecule', () => {
 
   it('supports defaultExpandedIds', () => {
     render(<Accordion items={items} defaultExpandedIds={['item2']} />);
-    expect(screen.getByText('Automated static verification of canonical CSS custom properties.')).toBeTruthy();
-    expect(screen.queryByText('Strict configuration validation across all runtime services.')).toBeNull();
+    expect(
+      screen.getByText('Automated static verification of canonical CSS custom properties.'),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText('Strict configuration validation across all runtime services.'),
+    ).toBeNull();
   });
 
   it('supports hiding bullets', () => {

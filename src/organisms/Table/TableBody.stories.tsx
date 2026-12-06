@@ -49,7 +49,8 @@ const meta: Meta<typeof TableBody> = {
     },
     snapScroll: {
       control: 'boolean',
-      description: 'When `scrollable={true}`, smoothly aligns scroll position to multiples of the 32px grid.',
+      description:
+        'When `scrollable={true}`, smoothly aligns scroll position to multiples of the 32px grid.',
     },
     gap: {
       control: 'inline-radio',
@@ -105,10 +106,22 @@ export const Base: Story = {
             </TableHeader>
             <TableBody {...args}>
               <TableCell padding="none">
-                <Card compact interactive tone="success" overline="Platform Ops" title="Edge Gateway Cluster" />
+                <Card
+                  compact
+                  interactive
+                  tone="success"
+                  overline="Platform Ops"
+                  title="Edge Gateway Cluster"
+                />
               </TableCell>
               <TableCell padding="none">
-                <Card compact interactive tone="warning" overline="Core Build" title="Token Validation Pipeline" />
+                <Card
+                  compact
+                  interactive
+                  tone="warning"
+                  overline="Core Build"
+                  title="Token Validation Pipeline"
+                />
               </TableCell>
             </TableBody>
           </TableCol>

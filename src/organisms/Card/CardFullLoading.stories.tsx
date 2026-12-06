@@ -70,7 +70,8 @@ export const Base: Story = {
           CardFullLoading — Animated full-card loading skeleton
         </Text>
         <Text variant="caption" tone="secondary">
-          Mirrors the geometry of CardFull (header, tag chips, 3 description lines, and 32px footer).
+          Mirrors the geometry of CardFull (header, tag chips, 3 description lines, and 32px
+          footer).
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

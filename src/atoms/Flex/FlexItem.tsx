@@ -3,16 +3,7 @@ import { cn } from '../../utils';
 import styles from './Flex.module.css';
 
 export type FlexItemElement =
-  | 'div'
-  | 'span'
-  | 'section'
-  | 'article'
-  | 'aside'
-  | 'header'
-  | 'footer'
-  | 'main'
-  | 'nav'
-  | 'li';
+  'div' | 'span' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav' | 'li';
 
 export type FlexShorthand = '1' | 'auto' | 'initial' | 'none';
 

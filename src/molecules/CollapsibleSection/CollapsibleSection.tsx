@@ -5,10 +5,7 @@ import { Flex } from '../../atoms';
 import { SectionHeader } from '../SectionHeader';
 import styles from './CollapsibleSection.module.css';
 
-export interface CollapsibleSectionProps extends Omit<
-  React.HTMLAttributes<HTMLElement>,
-  'title'
-> {
+export interface CollapsibleSectionProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   readonly title: React.ReactNode;
   readonly icon?: React.ReactNode;
   readonly badge?: React.ReactNode;

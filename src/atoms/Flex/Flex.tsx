@@ -37,13 +37,7 @@ export type FlexAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
 export type FlexJustify = 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly';
 
 export type FlexAlignContent =
-  | 'start'
-  | 'center'
-  | 'end'
-  | 'between'
-  | 'around'
-  | 'evenly'
-  | 'stretch';
+  'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch';
 
 export type FlexGap =
   | 'none'

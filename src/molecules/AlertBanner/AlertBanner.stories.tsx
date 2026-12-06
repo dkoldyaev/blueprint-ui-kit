@@ -176,7 +176,8 @@ export const PropTitleAndChildren: Story = {
           title &amp; children — Controls: [title, children]
         </Text>
         <Text variant="caption" tone="secondary">
-          Comparison of a banner with a heading (title) and a compact single-line banner without title:
+          Comparison of a banner with a heading (title) and a compact single-line banner without
+          title:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

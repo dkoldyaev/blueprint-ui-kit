@@ -51,7 +51,8 @@ export const Base: Story = {
           Code — Inline code fragment (&lt;code&gt;)
         </Text>
         <Text variant="caption" tone="secondary">
-          Highlights technical identifiers, CSS tokens, and expressions in monospace font with a subtle border.
+          Highlights technical identifiers, CSS tokens, and expressions in monospace font with a
+          subtle border.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -74,8 +75,7 @@ export const PropChildren: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `children` prop with a single `children` control.',
+        story: 'Demonstrates the `children` prop with a single `children` control.',
       },
     },
   },

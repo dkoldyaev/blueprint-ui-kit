@@ -97,10 +97,12 @@ export const Justify: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          justify (&quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;between&quot;) — Controls: [justify]
+          justify (&quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;between&quot;) —
+          Controls: [justify]
         </Text>
         <Text variant="caption" tone="secondary">
-          Switch justify in the Controls panel for the top footer or compare with justify=&quot;between&quot; below:
+          Switch justify in the Controls panel for the top footer or compare with
+          justify=&quot;between&quot; below:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

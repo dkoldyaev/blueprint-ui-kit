@@ -82,7 +82,8 @@ const meta: Meta<typeof Card> = {
     },
     isLoading: {
       control: 'boolean',
-      description: 'Renders an animated loading skeleton (`<CardFullLoading>` or `<CardCollapsedLoading>`).',
+      description:
+        'Renders an animated loading skeleton (`<CardFullLoading>` or `<CardCollapsedLoading>`).',
     },
     selected: {
       control: 'boolean',
@@ -195,7 +196,8 @@ export const Base: Story = {
               </Text>
             </div>
             <Paragraph size="sm" tone="secondary" spacing="none">
-              High-throughput API gateway cluster with strict token-based rate limiting and automated failover.
+              High-throughput API gateway cluster with strict token-based rate limiting and
+              automated failover.
             </Paragraph>
             <TokenList>
               {['TypeScript', 'React 19', 'Storybook 10', 'Radix UI'].map((tech) => (

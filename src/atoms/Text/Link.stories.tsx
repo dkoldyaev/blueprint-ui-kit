@@ -120,8 +120,7 @@ export const PropHref: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `href` prop. Only `href` and `children` are exposed in Controls.',
+        story: 'Demonstrates the `href` prop. Only `href` and `children` are exposed in Controls.',
       },
     },
   },

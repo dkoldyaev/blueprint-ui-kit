@@ -150,7 +150,8 @@ export const PropDisabled: Story = {
     controls: { include: ['disabled'] },
     docs: {
       description: {
-        story: 'The `disabled` prop locks the search input and hides the clear button. Only `disabled` is exposed in Controls.',
+        story:
+          'The `disabled` prop locks the search input and hides the clear button. Only `disabled` is exposed in Controls.',
       },
     },
   },

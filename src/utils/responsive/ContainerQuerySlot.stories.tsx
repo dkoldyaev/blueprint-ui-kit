@@ -100,5 +100,9 @@ export const MinAndMax: Story = {
       },
     },
   },
-  render: (args) => <InteractiveSlotDemo min={args.min} max={args.max}>{null}</InteractiveSlotDemo>,
+  render: (args) => (
+    <InteractiveSlotDemo min={args.min} max={args.max}>
+      {null}
+    </InteractiveSlotDemo>
+  ),
 };

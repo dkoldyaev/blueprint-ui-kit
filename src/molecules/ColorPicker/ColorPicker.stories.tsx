@@ -28,7 +28,17 @@ const meta: Meta<typeof ColorPicker> = {
   argTypes: {
     value: {
       control: 'select',
-      options: ['blue', 'purple', 'emerald', 'amber', 'rose', 'cyan', 'indigo', '#2563eb', '#059669'],
+      options: [
+        'blue',
+        'purple',
+        'emerald',
+        'amber',
+        'rose',
+        'cyan',
+        'indigo',
+        '#2563eb',
+        '#059669',
+      ],
       description: 'Currently selected color identifier or HEX code.',
     },
     options: {
@@ -67,7 +77,8 @@ function ControlledColorPicker(args: ColorPickerProps): React.ReactElement {
           ColorPicker — Accent color palette selector (selected: {selectedColor})
         </Text>
         <Text variant="caption" tone="secondary">
-          Composes &lt;Button&gt; and &lt;StatusDot&gt; with ArrowLeft / ArrowRight keyboard navigation.
+          Composes &lt;Button&gt; and &lt;StatusDot&gt; with ArrowLeft / ArrowRight keyboard
+          navigation.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -110,7 +121,9 @@ export const PropValueAndOptions: Story = {
       },
     },
   },
-  render: (args) => <ControlledColorPicker value={args.value} options={args.options} onChange={() => undefined} />,
+  render: (args) => (
+    <ControlledColorPicker value={args.value} options={args.options} onChange={() => undefined} />
+  ),
 };
 
 export const PropPresets: Story = {
@@ -129,7 +142,9 @@ export const PropPresets: Story = {
       },
     },
   },
-  render: (args) => <ControlledColorPicker value={args.value} presets={args.presets} onChange={() => undefined} />,
+  render: (args) => (
+    <ControlledColorPicker value={args.value} presets={args.presets} onChange={() => undefined} />
+  ),
 };
 
 export const PropDisabled: Story = {
@@ -146,5 +161,7 @@ export const PropDisabled: Story = {
       },
     },
   },
-  render: (args) => <ControlledColorPicker value="purple" disabled={args.disabled} onChange={() => undefined} />,
+  render: (args) => (
+    <ControlledColorPicker value="purple" disabled={args.disabled} onChange={() => undefined} />
+  ),
 };

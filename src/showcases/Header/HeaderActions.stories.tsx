@@ -104,7 +104,8 @@ export const ShowThemeToggleAndTheme: Story = {
           showThemeToggle &amp; theme — Controls: [showThemeToggle, theme]
         </Text>
         <Text variant="caption" tone="secondary">
-          Toggle theme (&quot;dark&quot; / &quot;light&quot;) and showThemeToggle in the Controls panel:
+          Toggle theme (&quot;dark&quot; / &quot;light&quot;) and showThemeToggle in the Controls
+          panel:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

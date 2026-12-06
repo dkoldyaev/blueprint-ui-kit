@@ -54,7 +54,8 @@ const meta: Meta<typeof PageLayout> = {
   argTypes: {
     fullBleed: {
       control: 'boolean',
-      description: 'Removes horizontal max-width constraints and padding from `<main>`, stretching content edge-to-edge.',
+      description:
+        'Removes horizontal max-width constraints and padding from `<main>`, stretching content edge-to-edge.',
     },
     snapToGrid: {
       control: 'boolean',
@@ -64,13 +65,15 @@ const meta: Meta<typeof PageLayout> = {
       control: 'select',
       options: Object.keys(BANNER_MAP),
       mapping: BANNER_MAP,
-      description: 'Optional system notification `<AlertBanner>` slot rendered below the page header.',
+      description:
+        'Optional system notification `<AlertBanner>` slot rendered below the page header.',
     },
     footer: {
       control: 'select',
       options: Object.keys(FOOTER_MAP),
       mapping: FOOTER_MAP,
-      description: 'Bottom `<footer>` slot quantized to a minimum of 2 grid units (`data-min-grids="2"`).',
+      description:
+        'Bottom `<footer>` slot quantized to a minimum of 2 grid units (`data-min-grids="2"`).',
     },
   },
 };
@@ -102,7 +105,8 @@ function InteractivePageLayoutDemo(args: PageLayoutProps): React.ReactElement {
         tone="accent"
       >
         <Text as="p" variant="body">
-          PageLayout establishes the 32px page background grid, semantic header/main/footer landmarks, and a slot for system-wide alert banners.
+          PageLayout establishes the 32px page background grid, semantic header/main/footer
+          landmarks, and a slot for system-wide alert banners.
         </Text>
       </Card>
     </PageLayout>

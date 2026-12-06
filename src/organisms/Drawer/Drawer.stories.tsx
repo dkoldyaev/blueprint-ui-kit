@@ -86,7 +86,8 @@ const meta: Meta<typeof Drawer> = {
     },
     links: {
       control: 'object',
-      description: 'Array of `DrawerNavLinkItem[]` navigation items (`id`, `label`, `icon`, `index`, `active`, `badge`, `href`).',
+      description:
+        'Array of `DrawerNavLinkItem[]` navigation items (`id`, `label`, `icon`, `index`, `active`, `badge`, `href`).',
     },
   },
 };

@@ -38,7 +38,8 @@ const meta: Meta<typeof TableCol> = {
     },
     isDragOver: {
       control: 'boolean',
-      description: 'Enables accent drop-zone highlighting when a dragged card hovers over the column.',
+      description:
+        'Enables accent drop-zone highlighting when a dragged card hovers over the column.',
     },
   },
 };
@@ -75,7 +76,9 @@ export const Base: Story = {
               </Text>
               <StatusDot tone="primary" size="md" />
               <Text as="span" variant="mono-label" weight="semibold" tone="primary">
-                {args.fluid ? 'Fluid Column' : `${args.gridUnits} Units (${Number(args.gridUnits ?? 10) * 32}px)`}
+                {args.fluid
+                  ? 'Fluid Column'
+                  : `${args.gridUnits} Units (${Number(args.gridUnits ?? 10) * 32}px)`}
               </Text>
             </TableHeader>
             <TableBody padding="sm">

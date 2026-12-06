@@ -51,7 +51,8 @@ function InteractiveContainerQueryDemo(
           ContainerQuery — Parent container width responsiveness
         </Text>
         <Text variant="caption" tone="secondary">
-          Drag the bottom-right resize handle of the container below to change its width (&lt;400px, 400..699px, &gt;=700px):
+          Drag the bottom-right resize handle of the container below to change its width (&lt;400px,
+          400..699px, &gt;=700px):
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -147,9 +148,6 @@ export const ContainerName: Story = {
     },
   },
   render: (args) => (
-    <InteractiveContainerQueryDemo
-      containerType="inline-size"
-      containerName={args.containerName}
-    />
+    <InteractiveContainerQueryDemo containerType="inline-size" containerName={args.containerName} />
   ),
 };

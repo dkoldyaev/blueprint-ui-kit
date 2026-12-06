@@ -102,7 +102,10 @@ const meta: Meta<typeof ModalHeader> = {
   },
   argTypes: {
     title: { control: 'text', description: 'Primary dialog heading (`<h2>`).' },
-    description: { control: 'text', description: 'Description or subtitle below the primary title.' },
+    description: {
+      control: 'text',
+      description: 'Description or subtitle below the primary title.',
+    },
     icon: {
       control: 'select',
       options: Object.keys(ICON_MAP),

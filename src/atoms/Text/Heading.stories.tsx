@@ -65,7 +65,8 @@ export const Base: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Base interactive demonstration of `Heading` with all controls (`level`, `tone`, `children`, `className`).',
+        story:
+          'Base interactive demonstration of `Heading` with all controls (`level`, `tone`, `children`, `className`).',
       },
     },
   },
@@ -142,8 +143,7 @@ export const PropLevelSingle: Story = {
     },
     docs: {
       description: {
-        story:
-          'Single heading with two controls: `level` (`1`..`6`) and `children`.',
+        story: 'Single heading with two controls: `level` (`1`..`6`) and `children`.',
       },
     },
   },

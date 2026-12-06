@@ -200,7 +200,8 @@ export const PropSize: Story = {
           size (Control: size)
         </Text>
         <Text variant="caption" tone="secondary">
-          Switch size (&quot;{args.size}&quot;) for the top dot and compare with the full scale below:
+          Switch size (&quot;{args.size}&quot;) for the top dot and compare with the full scale
+          below:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

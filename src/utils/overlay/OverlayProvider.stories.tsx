@@ -44,7 +44,8 @@ function StackedOverlaysDemo(): React.ReactElement {
             OverlayProvider — Portal overlay provider without z-index conflicts
           </Text>
           <Text variant="caption" tone="secondary">
-            Open the first and second overlays in sequence — the second automatically stacks above the first via DOM order inside [data-ui-overlay-root].
+            Open the first and second overlays in sequence — the second automatically stacks above
+            the first via DOM order inside [data-ui-overlay-root].
           </Text>
         </div>
         <div className={layoutStyles.propPreviewArea}>

@@ -33,7 +33,8 @@ const meta: Meta<typeof ButtonGroup> = {
     },
     fullWidth: {
       control: 'boolean',
-      description: 'Expands the group to 100% container width and distributes child button widths equally.',
+      description:
+        'Expands the group to 100% container width and distributes child button widths equally.',
     },
     role: {
       control: 'text',

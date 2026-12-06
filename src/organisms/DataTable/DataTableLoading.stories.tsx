@@ -24,7 +24,8 @@ const meta: Meta<typeof DataTableLoading> = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Loading status message displayed next to the spinner and passed to the spinner `aria-label`.',
+      description:
+        'Loading status message displayed next to the spinner and passed to the spinner `aria-label`.',
     },
     className: {
       control: 'text',
@@ -72,7 +73,8 @@ export const Label: Story = {
     controls: { include: ['label'] },
     docs: {
       description: {
-        story: '`label` sets both the visible caption and the screen-reader accessible label. Only the `label` control is active.',
+        story:
+          '`label` sets both the visible caption and the screen-reader accessible label. Only the `label` control is active.',
       },
     },
   },

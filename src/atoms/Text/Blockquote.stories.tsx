@@ -76,7 +76,8 @@ export const Base: Story = {
           Blockquote — Quotation / Architectural Callout
         </Text>
         <Text variant="caption" tone="secondary">
-          Semantic &lt;blockquote&gt; element with a side accent bar and optional &lt;cite&gt; attribution.
+          Semantic &lt;blockquote&gt; element with a side accent bar and optional &lt;cite&gt;
+          attribution.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

@@ -46,7 +46,8 @@ export const Base: Story = {
           ModalFooterActions — Confirm/Cancel action button group inside ModalFooter
         </Text>
         <Text variant="caption" tone="secondary">
-          Separates the right-aligned primary button pair from a left-aligned destructive button in ModalFooter.
+          Separates the right-aligned primary button pair from a left-aligned destructive button in
+          ModalFooter.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

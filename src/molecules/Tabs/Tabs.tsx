@@ -79,12 +79,12 @@ export function Tabs({
                 {item.icon}
               </span>
             )}
-            {item.label && <Text as="span" variant="mono" className={styles.tabLabel}>
-              {item.label}
-            </Text>}
-            {item.accessory && (
-              <span className={styles.countBadge}>{item.accessory}</span>
+            {item.label && (
+              <Text as="span" variant="mono" className={styles.tabLabel}>
+                {item.label}
+              </Text>
             )}
+            {item.accessory && <span className={styles.countBadge}>{item.accessory}</span>}
           </TabsPrimitive.Trigger>
         ))}
       </TabsPrimitive.List>

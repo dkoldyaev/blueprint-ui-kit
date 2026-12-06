@@ -123,8 +123,7 @@ export const PropSizeSingle: Story = {
     },
     docs: {
       description: {
-        story:
-          'Single spinner with a single `size` control (`xs`, `sm`, `md`, `lg`).',
+        story: 'Single spinner with a single `size` control (`xs`, `sm`, `md`, `lg`).',
       },
     },
   },

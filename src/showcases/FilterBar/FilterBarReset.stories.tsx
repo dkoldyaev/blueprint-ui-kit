@@ -107,7 +107,8 @@ export const PropDisabled: Story = {
     controls: { include: ['disabled'] },
     docs: {
       description: {
-        story: 'The `disabled` prop locks the reset button. Only `disabled` is exposed in Controls.',
+        story:
+          'The `disabled` prop locks the reset button. Only `disabled` is exposed in Controls.',
       },
     },
   },
@@ -123,7 +124,11 @@ export const PropDisabled: Story = {
       </div>
       <div className={layoutStyles.propPreviewArea}>
         <div>
-          <FilterBarReset label="Reset filters" disabled={args.disabled} onReset={() => undefined} />
+          <FilterBarReset
+            label="Reset filters"
+            disabled={args.disabled}
+            onReset={() => undefined}
+          />
         </div>
       </div>
     </div>

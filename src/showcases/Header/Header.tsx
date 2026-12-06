@@ -106,7 +106,13 @@ function HeaderBase({
       )}
 
       {navigation !== undefined && (
-        <Flex as="nav" align="center" gap="sm" className={styles.navigation} aria-label="Primary navigation">
+        <Flex
+          as="nav"
+          align="center"
+          gap="sm"
+          className={styles.navigation}
+          aria-label="Primary navigation"
+        >
           {navigation}
         </Flex>
       )}

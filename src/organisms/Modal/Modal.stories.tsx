@@ -43,7 +43,8 @@ const meta: Meta<typeof Modal> = {
     },
     title: {
       control: 'text',
-      description: 'Modal heading (activates shorthand mode with automatic `ModalHeader` and `ModalBody`).',
+      description:
+        'Modal heading (activates shorthand mode with automatic `ModalHeader` and `ModalBody`).',
     },
     description: {
       control: 'text',

@@ -32,7 +32,18 @@ const meta: Meta<typeof FlexItem> = {
   argTypes: {
     as: {
       control: 'select',
-      options: ['div', 'span', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav', 'li'],
+      options: [
+        'div',
+        'span',
+        'section',
+        'article',
+        'aside',
+        'header',
+        'footer',
+        'main',
+        'nav',
+        'li',
+      ],
       description: 'HTML element tag rendered for the flex item.',
     },
     flex: {
@@ -249,13 +260,10 @@ export const AlignSelfAndOrder: Story = {
       </div>
       <div className={layoutStyles.propPreviewArea}>
         <Flex gap="sm" align="start" fullWidth className={layoutStyles.box}>
-          <FlexItem
-            alignSelf={args.alignSelf}
-            order={args.order}
-            className={layoutStyles.box}
-          >
+          <FlexItem alignSelf={args.alignSelf} order={args.order} className={layoutStyles.box}>
             <Badge tone="success">
-              Item A (order=&quot;{String(args.order)}&quot;, alignSelf=&quot;{args.alignSelf}&quot;)
+              Item A (order=&quot;{String(args.order)}&quot;, alignSelf=&quot;{args.alignSelf}
+              &quot;)
             </Badge>
           </FlexItem>
           <FlexItem order={1} className={layoutStyles.box}>

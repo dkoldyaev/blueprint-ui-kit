@@ -97,8 +97,7 @@ export const PropMono: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `mono` prop with a single `mono` control.',
+        story: 'Demonstrates the `mono` prop with a single `mono` control.',
       },
     },
   },
@@ -134,8 +133,7 @@ export const PropInvalid: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `invalid` prop with a single `invalid` control.',
+        story: 'Demonstrates the `invalid` prop with a single `invalid` control.',
       },
     },
   },
@@ -171,8 +169,7 @@ export const PropDisabled: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `disabled` prop with a single `disabled` control.',
+        story: 'Demonstrates the `disabled` prop with a single `disabled` control.',
       },
     },
   },
@@ -208,8 +205,7 @@ export const PropRows: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `rows` prop (visible line count) with a single `rows` control.',
+        story: 'Demonstrates the `rows` prop (visible line count) with a single `rows` control.',
       },
     },
   },

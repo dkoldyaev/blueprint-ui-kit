@@ -56,21 +56,25 @@ const meta: Meta<typeof Button> = {
     variant: {
       control: 'inline-radio',
       options: ALL_VARIANTS,
-      description: 'Visual style variant: `primary` (solid fill), `secondary` (outlined), `ghost` (transparent).',
+      description:
+        'Visual style variant: `primary` (solid fill), `secondary` (outlined), `ghost` (transparent).',
     },
     size: {
       control: 'select',
       options: ['sm', 'md', 'lg', 'icon', 'icon-sm', 'icon-xs'],
-      description: 'Button height on the 32px grid (`sm` = 24px, `md` = 32px, `lg` = 40px, plus square icon button presets).',
+      description:
+        'Button height on the 32px grid (`sm` = 24px, `md` = 32px, `lg` = 40px, plus square icon button presets).',
     },
     tone: {
       control: 'select',
       options: ALL_TONES,
-      description: 'Semantic color tone (`danger` for destructive actions, `success` for confirmations, etc.).',
+      description:
+        'Semantic color tone (`danger` for destructive actions, `success` for confirmations, etc.).',
     },
     loading: {
       control: 'boolean',
-      description: 'Displays `<Spinner size="sm" />` and prevents duplicate clicks (`aria-busy="true"`).',
+      description:
+        'Displays `<Spinner size="sm" />` and prevents duplicate clicks (`aria-busy="true"`).',
     },
     disabled: {
       control: 'boolean',
@@ -123,7 +127,8 @@ export const Base: Story = {
           Button — Primary interactive action trigger (All Controls)
         </Text>
         <Text variant="caption" tone="secondary">
-          Strictly aligned to the 32px grid with support for icons, semantic tones, and loading states.
+          Strictly aligned to the 32px grid with support for icons, semantic tones, and loading
+          states.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -233,7 +238,8 @@ export const PropToneAll: Story = {
           tone (Controls: tone, children)
         </Text>
         <Text variant="caption" tone="secondary">
-          Select tone (&quot;{args.tone}&quot;) in Controls to preview it across primary, secondary, and ghost buttons:
+          Select tone (&quot;{args.tone}&quot;) in Controls to preview it across primary, secondary,
+          and ghost buttons:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

@@ -174,7 +174,8 @@ export const ActionsSlot: Story = {
           actionsSlot — Controls: [actionsSlot]
         </Text>
         <Text variant="caption" tone="secondary">
-          Switch actionsSlot between the arrow button group and restore button in the Controls panel:
+          Switch actionsSlot between the arrow button group and restore button in the Controls
+          panel:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

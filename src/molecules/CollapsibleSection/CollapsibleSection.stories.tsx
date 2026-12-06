@@ -245,7 +245,8 @@ export const PropOpenAndLabels: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          defaultOpen / expandLabel / collapseLabel — Controls: [defaultOpen, expandLabel, collapseLabel]
+          defaultOpen / expandLabel / collapseLabel — Controls: [defaultOpen, expandLabel,
+          collapseLabel]
         </Text>
         <Text variant="caption" tone="secondary">
           Click the header or update expandLabel / collapseLabel in Controls:

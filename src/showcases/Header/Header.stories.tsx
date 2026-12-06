@@ -44,7 +44,8 @@ const meta: Meta<typeof Header> = {
     subtitle: { control: 'text', description: 'Brand subtitle below the primary title.' },
     queueCount: {
       control: { type: 'number', min: 0, max: 50, step: 1 },
-      description: 'Number of active tasks in the background queue (when `> 0`, renders a pill button with `<Spinner>`).',
+      description:
+        'Number of active tasks in the background queue (when `> 0`, renders a pill button with `<Spinner>`).',
     },
     queueLabel: {
       control: 'text',

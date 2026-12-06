@@ -64,10 +64,19 @@ const meta: Meta<typeof CardFull> = {
       description: 'Semantic color tone of the card accent bar.',
     },
     selected: { control: 'boolean', description: 'Visual highlight for a selected card.' },
-    interactive: { control: 'boolean', description: 'Enables interactive hover and `tabIndex={0}`.' },
+    interactive: {
+      control: 'boolean',
+      description: 'Enables interactive hover and `tabIndex={0}`.',
+    },
     horizontal: { control: 'boolean', description: 'Horizontal card orientation.' },
-    snapToGrid: { control: 'boolean', description: 'Quantizes card body height in multiples of 32px.' },
-    isLoading: { control: 'boolean', description: 'Switches the card to the `<CardFullLoading>` skeleton.' },
+    snapToGrid: {
+      control: 'boolean',
+      description: 'Quantizes card body height in multiples of 32px.',
+    },
+    isLoading: {
+      control: 'boolean',
+      description: 'Switches the card to the `<CardFullLoading>` skeleton.',
+    },
     selectable: { control: 'boolean', description: 'Shows a selection checkbox in the header.' },
     checked: { control: 'boolean', description: 'Selection checkbox state.' },
   },
@@ -157,7 +166,8 @@ export const Base: Story = {
               </Text>
             </div>
             <Paragraph size="sm" tone="secondary" spacing="none">
-              Architecture and development of the Blueprint design system with automated token verification.
+              Architecture and development of the Blueprint design system with automated token
+              verification.
             </Paragraph>
             <TokenList>
               {['TypeScript', 'React 19', 'Storybook 10', 'Radix UI'].map((tech) => (

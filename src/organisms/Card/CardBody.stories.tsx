@@ -68,7 +68,8 @@ export const Base: Story = {
             <CardBody {...args}>
               <CardHeader overline="Observability" title="Metrics Aggregation Service" />
               <Paragraph size="sm" tone="secondary" spacing="none">
-                Variable-length body text and tag chips inside CardBody, whose outer height automatically snaps to the 32px grid.
+                Variable-length body text and tag chips inside CardBody, whose outer height
+                automatically snaps to the 32px grid.
               </Paragraph>
               <TokenList>
                 <Badge size="xs" variant="chip">
@@ -79,7 +80,13 @@ export const Base: Story = {
                 </Badge>
               </TokenList>
             </CardBody>
-            <CardFooter metaSlot={<Text variant="caption" tone="muted">32px Aligned Footer</Text>} />
+            <CardFooter
+              metaSlot={
+                <Text variant="caption" tone="muted">
+                  32px Aligned Footer
+                </Text>
+              }
+            />
           </Card>
         </div>
       </div>
@@ -116,7 +123,8 @@ export const SnapToGrid: Story = {
           <Card tone="success">
             <CardBody snapToGrid={args.snapToGrid}>
               <Text variant="body-sm">
-                snapToGrid={String(args.snapToGrid)}: card body height is synchronized with the 32px grid.
+                snapToGrid={String(args.snapToGrid)}: card body height is synchronized with the 32px
+                grid.
               </Text>
             </CardBody>
           </Card>

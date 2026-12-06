@@ -27,7 +27,11 @@ const CONTENT_SLOT_MAP = {
   none: undefined,
   NoteEditor: (
     <div className={layoutStyles.row}>
-      <Input size="sm" defaultValue="Verified zero-downtime migration across all nodes" aria-label="Note input" />
+      <Input
+        size="sm"
+        defaultValue="Verified zero-downtime migration across all nodes"
+        aria-label="Note input"
+      />
       <Button size="sm" variant="primary">
         Save
       </Button>
@@ -99,7 +103,8 @@ const meta: Meta<typeof StepperItem> = {
     },
     active: {
       control: 'boolean',
-      description: 'Marks the step as currently active (enables `StatusDot` pulse and `solid` fill).',
+      description:
+        'Marks the step as currently active (enables `StatusDot` pulse and `solid` fill).',
     },
     isLast: {
       control: 'boolean',
@@ -109,7 +114,8 @@ const meta: Meta<typeof StepperItem> = {
       control: 'select',
       options: Object.keys(ACTIONS_MAP),
       mapping: ACTIONS_MAP,
-      description: 'Action buttons slot (e.g. edit/delete note) on the right side of the step header.',
+      description:
+        'Action buttons slot (e.g. edit/delete note) on the right side of the step header.',
     },
     contentSlot: {
       control: 'select',
@@ -173,10 +179,12 @@ export const FromLabelAndLabel: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          fromLabel, label, duration &amp; timestamp — Controls: [fromLabel, label, duration, timestamp]
+          fromLabel, label, duration &amp; timestamp — Controls: [fromLabel, label, duration,
+          timestamp]
         </Text>
         <Text variant="caption" tone="secondary">
-          Clear fromLabel in the Controls panel to preview a single badge without a transition arrow:
+          Clear fromLabel in the Controls panel to preview a single badge without a transition
+          arrow:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>

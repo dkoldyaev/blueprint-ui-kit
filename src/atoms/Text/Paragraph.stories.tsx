@@ -122,7 +122,8 @@ export const PropSpacing: Story = {
           spacing (Controls: spacing, children)
         </Text>
         <Text variant="caption" tone="secondary">
-          Switch spacing (&quot;{args.spacing}&quot;) to adjust the vertical gap between the first and second paragraph:
+          Switch spacing (&quot;{args.spacing}&quot;) to adjust the vertical gap between the first
+          and second paragraph:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -265,7 +266,8 @@ export const PropWeight: Story = {
     },
     docs: {
       description: {
-        story: 'Demonstrates the `weight` prop. Only `weight` and `children` are exposed in Controls.',
+        story:
+          'Demonstrates the `weight` prop. Only `weight` and `children` are exposed in Controls.',
       },
     },
   },

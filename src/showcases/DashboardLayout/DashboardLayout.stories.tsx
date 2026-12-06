@@ -94,7 +94,8 @@ const meta: Meta<typeof DashboardLayout> = {
       control: 'select',
       options: Object.keys(TOOLBAR_MAP),
       mapping: TOOLBAR_MAP,
-      description: 'Toolbar slot (`<section aria-label="Workspace toolbar">`) rendered below `filterBar`.',
+      description:
+        'Toolbar slot (`<section aria-label="Workspace toolbar">`) rendered below `filterBar`.',
     },
     sidebar: {
       control: 'select',

@@ -145,7 +145,8 @@ export const PropGap: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          gap (&quot;none&quot; | &quot;xs&quot; | &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;) — Controls: [gap]
+          gap (&quot;none&quot; | &quot;xs&quot; | &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;)
+          — Controls: [gap]
         </Text>
         <Text variant="caption" tone="secondary">
           Switch gap in the Controls panel:

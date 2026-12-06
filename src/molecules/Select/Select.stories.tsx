@@ -53,7 +53,8 @@ const meta: Meta<typeof Select> = {
     variant: {
       control: 'inline-radio',
       options: ['default', 'filter'],
-      description: 'Visual trigger style (`default` — form input, `filter` — compact select for `FilterBar`).',
+      description:
+        'Visual trigger style (`default` — form input, `filter` — compact select for `FilterBar`).',
     },
     disabled: {
       control: 'boolean',
@@ -61,7 +62,8 @@ const meta: Meta<typeof Select> = {
     },
     invalid: {
       control: 'boolean',
-      description: 'Displays a validation error outline (`--ui-danger`) and sets `aria-invalid="true"`.',
+      description:
+        'Displays a validation error outline (`--ui-danger`) and sets `aria-invalid="true"`.',
     },
     ariaLabel: {
       control: 'text',

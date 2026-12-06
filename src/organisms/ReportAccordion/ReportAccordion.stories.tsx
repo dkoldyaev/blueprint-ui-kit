@@ -101,7 +101,8 @@ const meta: Meta<typeof ReportAccordion> = {
     },
     summary: {
       control: 'text',
-      description: 'Executive summary text displayed in the highlighted callout box below the report header.',
+      description:
+        'Executive summary text displayed in the highlighted callout box below the report header.',
     },
     sections: {
       control: 'object',
@@ -175,7 +176,8 @@ export const TitleScoreAndSummary: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          title, scoreLabel, scoreTone &amp; summary — Controls: [title, scoreLabel, scoreTone, summary]
+          title, scoreLabel, scoreTone &amp; summary — Controls: [title, scoreLabel, scoreTone,
+          summary]
         </Text>
         <Text variant="caption" tone="secondary">
           Edit title, scoreLabel, scoreTone, and summary in the Controls panel:
@@ -214,7 +216,8 @@ export const ActionAndLoading: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          actionLabel, actionLoading &amp; defaultActionLabel — Controls: [actionLabel, actionLoading, defaultActionLabel]
+          actionLabel, actionLoading &amp; defaultActionLabel — Controls: [actionLabel,
+          actionLoading, defaultActionLabel]
         </Text>
         <Text variant="caption" tone="secondary">
           Toggle actionLoading in the Controls panel:

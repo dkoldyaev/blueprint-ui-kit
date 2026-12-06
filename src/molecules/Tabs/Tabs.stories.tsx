@@ -136,7 +136,9 @@ export const ItemsWithIconsAndAccessories: Story = {
             8
           </Badge>
         ),
-        content: <Text variant="body-sm">First tab panel content with icon and counter badge.</Text>,
+        content: (
+          <Text variant="body-sm">First tab panel content with icon and counter badge.</Text>
+        ),
       },
       {
         value: 'tab-2',

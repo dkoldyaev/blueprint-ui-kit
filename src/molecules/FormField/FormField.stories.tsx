@@ -179,7 +179,12 @@ export const PropHintAndError: Story = {
       <div className={layoutStyles.propPreviewArea}>
         <FormField label="THRESHOLD RANGE" required hint={args.hint} error={args.error}>
           {(a11yProps) => (
-            <Input {...a11yProps} mono invalid={Boolean(args.error)} defaultValue="180000 - 120000" />
+            <Input
+              {...a11yProps}
+              mono
+              invalid={Boolean(args.error)}
+              defaultValue="180000 - 120000"
+            />
           )}
         </FormField>
       </div>

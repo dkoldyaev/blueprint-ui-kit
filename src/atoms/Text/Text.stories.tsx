@@ -1,4 +1,12 @@
-import { Building2, CheckCircle2, DollarSign, Globe, History, MapPin, Sparkles } from 'lucide-react';
+import {
+  Building2,
+  CheckCircle2,
+  DollarSign,
+  Globe,
+  History,
+  MapPin,
+  Sparkles,
+} from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Icon } from '../Icon';
 import layoutStyles from '../../stories/StoryLayout.module.css';
@@ -77,7 +85,8 @@ const meta: Meta<typeof Text> = {
     },
     asChild: {
       control: 'boolean',
-      description: 'When `true`, delegates rendering to its single child element via Radix `<Slot>`.',
+      description:
+        'When `true`, delegates rendering to its single child element via Radix `<Slot>`.',
     },
     variant: {
       control: 'select',
@@ -101,7 +110,8 @@ const meta: Meta<typeof Text> = {
     },
     truncate: {
       control: 'boolean',
-      description: 'Truncates single-line overflowing text with an ellipsis (`text-overflow: ellipsis`).',
+      description:
+        'Truncates single-line overflowing text with an ellipsis (`text-overflow: ellipsis`).',
     },
     startIcon: {
       control: 'select',
@@ -139,8 +149,7 @@ export const Base: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          'Base interactive story of `Text` exposing all props for comprehensive exploration.',
+        story: 'Base interactive story of `Text` exposing all props for comprehensive exploration.',
       },
     },
   },
@@ -151,7 +160,8 @@ export const Base: Story = {
           Text — Foundational polymorphic typography primitive (All Controls)
         </Text>
         <Text variant="caption" tone="secondary">
-          Universal text primitive for labels, headings, monospace telemetry, and icon-adorned metadata.
+          Universal text primitive for labels, headings, monospace telemetry, and icon-adorned
+          metadata.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -186,7 +196,8 @@ export const PropSizeAll: Story = {
           size — All Font Sizes (Control: children)
         </Text>
         <Text variant="caption" tone="secondary">
-          Enter custom text in the children control to compare all 8 steps of the --ui-font-size-* scale:
+          Enter custom text in the children control to compare all 8 steps of the --ui-font-size-*
+          scale:
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -301,8 +312,7 @@ export const PropVariantSingle: Story = {
     },
     docs: {
       description: {
-        story:
-          'Single text block with two controls: `variant` and `children`.',
+        story: 'Single text block with two controls: `variant` and `children`.',
       },
     },
   },

@@ -109,7 +109,8 @@ export const Base: Story = {
           Icon — Atomic wrapper for lucide-react icons (All Controls)
         </Text>
         <Text variant="caption" tone="secondary">
-          Enforces consistent stroke width (strokeWidth=2), tokenized dimensions, and semantic tones.
+          Enforces consistent stroke width (strokeWidth=2), tokenized dimensions, and semantic
+          tones.
         </Text>
       </div>
       <div className={layoutStyles.propPreviewArea}>
@@ -132,8 +133,7 @@ export const PropIcon: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `icon` prop with a single `icon` selector from `lucide-react`.',
+        story: 'Demonstrates the `icon` prop with a single `icon` selector from `lucide-react`.',
       },
     },
   },
@@ -244,8 +244,7 @@ export const PropToneAll: Story = {
     },
     docs: {
       description: {
-        story:
-          'Displays all semantic `tone` values simultaneously with a single `icon` control.',
+        story: 'Displays all semantic `tone` values simultaneously with a single `icon` control.',
       },
     },
   },
@@ -321,8 +320,7 @@ export const PropLabel: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `label` (`aria-label`) prop with a single `label` control.',
+        story: 'Demonstrates the `label` (`aria-label`) prop with a single `label` control.',
       },
     },
   },

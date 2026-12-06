@@ -41,7 +41,8 @@ const meta: Meta<typeof TableHeader> = {
     size: {
       control: 'inline-radio',
       options: ['sm', 'md'],
-      description: 'Height and internal scale of the header (`sm` — compact 32px, `md` — expanded).',
+      description:
+        'Height and internal scale of the header (`sm` — compact 32px, `md` — expanded).',
     },
     actions: {
       control: 'select',
@@ -104,7 +105,8 @@ export const Size: Story = {
     controls: { include: ['size'] },
     docs: {
       description: {
-        story: '`size` switches the header height between `sm` and `md`. Only the `size` control is active.',
+        story:
+          '`size` switches the header height between `sm` and `md`. Only the `size` control is active.',
       },
     },
   },

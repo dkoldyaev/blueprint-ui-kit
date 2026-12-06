@@ -36,8 +36,7 @@ const meta: Meta<typeof ListItem> = {
       control: 'select',
       options: Object.keys(ICON_MAP),
       mapping: ICON_MAP,
-      description:
-        'Optional leading icon (`<Icon />`) that replaces the default list marker.',
+      description: 'Optional leading icon (`<Icon />`) that replaces the default list marker.',
     },
     tone: {
       control: 'select',
@@ -105,8 +104,7 @@ export const PropIcon: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `icon` prop. Only `icon` and `children` are exposed in Controls.',
+        story: 'Demonstrates the `icon` prop. Only `icon` and `children` are exposed in Controls.',
       },
     },
   },
@@ -141,8 +139,7 @@ export const PropTone: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `tone` prop. Only `tone` and `children` are exposed in Controls.',
+        story: 'Demonstrates the `tone` prop. Only `tone` and `children` are exposed in Controls.',
       },
     },
   },

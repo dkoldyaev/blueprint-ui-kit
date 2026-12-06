@@ -52,7 +52,8 @@ const meta: Meta<typeof Accordion> = {
   argTypes: {
     items: {
       control: 'object',
-      description: 'Array of `AccordionItem` objects (`id`, `title`, `content`, `actionLabel`, `bullet`, `disabled`, `defaultExpanded`).',
+      description:
+        'Array of `AccordionItem` objects (`id`, `title`, `content`, `actionLabel`, `bullet`, `disabled`, `defaultExpanded`).',
     },
     defaultExpandedIds: {
       control: 'object',
@@ -64,7 +65,8 @@ const meta: Meta<typeof Accordion> = {
     },
     defaultActionLabel: {
       control: 'text',
-      description: 'Default right-side toggle hint text for items without an individual `actionLabel`.',
+      description:
+        'Default right-side toggle hint text for items without an individual `actionLabel`.',
     },
     bullet: {
       control: 'boolean',
@@ -72,7 +74,8 @@ const meta: Meta<typeof Accordion> = {
     },
     multiple: {
       control: 'boolean',
-      description: 'When `true`, allows multiple items to remain open simultaneously. When `false`, opening a new item collapses the previous one.',
+      description:
+        'When `true`, allows multiple items to remain open simultaneously. When `false`, opening a new item collapses the previous one.',
     },
   },
 };

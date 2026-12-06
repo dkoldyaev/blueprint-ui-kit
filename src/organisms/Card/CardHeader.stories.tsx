@@ -199,7 +199,8 @@ export const SelectableAndChecked: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          selectable, checked &amp; checkboxAriaLabel — Controls: [selectable, checked, checkboxAriaLabel]
+          selectable, checked &amp; checkboxAriaLabel — Controls: [selectable, checked,
+          checkboxAriaLabel]
         </Text>
         <Text variant="caption" tone="secondary">
           Toggle selectable and checked in the Controls panel:

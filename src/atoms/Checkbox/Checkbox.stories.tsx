@@ -123,8 +123,7 @@ export const PropChecked: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the controlled `checked` prop with a single `checked` control.',
+        story: 'Demonstrates the controlled `checked` prop with a single `checked` control.',
       },
     },
   },
@@ -160,8 +159,7 @@ export const PropDisabled: Story = {
     },
     docs: {
       description: {
-        story:
-          'Demonstrates the `disabled` prop with a single `disabled` control.',
+        story: 'Demonstrates the `disabled` prop with a single `disabled` control.',
       },
     },
   },

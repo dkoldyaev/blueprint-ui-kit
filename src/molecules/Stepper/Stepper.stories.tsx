@@ -172,7 +172,8 @@ export const EmptyTitleAndEmptyDescription: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          emptyTitle &amp; emptyDescription (when items=[]) — Controls: [emptyTitle, emptyDescription]
+          emptyTitle &amp; emptyDescription (when items=[]) — Controls: [emptyTitle,
+          emptyDescription]
         </Text>
         <Text variant="caption" tone="secondary">
           Customize the empty state title and description in the Controls panel:

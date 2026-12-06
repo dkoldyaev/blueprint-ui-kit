@@ -105,7 +105,8 @@ const meta: Meta<typeof DataTable<QueueRow>> = {
   argTypes: {
     columns: {
       control: 'object',
-      description: 'Array of `DataTableColumn<T>[]` column definitions (`id`, `header`, `accessor`, `cell`, `sortable`, `gridUnits`).',
+      description:
+        'Array of `DataTableColumn<T>[]` column definitions (`id`, `header`, `accessor`, `cell`, `sortable`, `gridUnits`).',
     },
     data: {
       control: 'object',
@@ -258,7 +259,8 @@ export const EmptyStateFallbacks: Story = {
     <div className={layoutStyles.propDocBox}>
       <div className={layoutStyles.propInfoHeader}>
         <Text variant="mono-label" tone="accent">
-          emptyTitle &amp; emptyDescription (when data=[]) — Controls: [emptyTitle, emptyDescription]
+          emptyTitle &amp; emptyDescription (when data=[]) — Controls: [emptyTitle,
+          emptyDescription]
         </Text>
         <Text variant="caption" tone="secondary">
           Customize the empty state heading and description in the Controls panel:
