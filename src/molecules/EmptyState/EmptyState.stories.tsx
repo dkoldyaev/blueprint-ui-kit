@@ -1,4 +1,4 @@
-import { Briefcase, Inbox, Plus, RefreshCw, Search } from 'lucide-react';
+import { Briefcase, CheckCircle, Inbox, Plus, RefreshCw, Search } from 'lucide-react';
 import { Button, Icon, Text } from '../../atoms';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EmptyState } from './EmptyState';
@@ -64,6 +64,12 @@ const meta: Meta<typeof EmptyState> = {
       options: Object.keys(ICON_MAP),
       mapping: ICON_MAP,
       description: 'Leading icon rendered above the title (`<Icon />`).',
+    },
+    size: {
+      control: 'inline-radio',
+      options: ['default', 'compact'],
+      description:
+        '`default` — centered block, min 4 grid cells. `compact` — single inline row, 1 grid cell, for empty sections inside reports and cards.',
     },
     action: {
       control: 'select',
@@ -171,6 +177,47 @@ export const PropIconAndAction: Story = {
           description="Try clearing the search query or active tag filters."
           icon={args.icon}
           action={args.action}
+        />
+      </div>
+    </div>
+  ),
+};
+
+export const PropSizeCompact: Story = {
+  name: 'size="compact" (Controls: size)',
+  args: {
+    size: 'compact',
+  },
+  parameters: {
+    controls: { include: ['size'] },
+    docs: {
+      description: {
+        story:
+          'The `compact` size renders a single left-aligned row one grid cell tall with a dashed hairline, for empty sections inside reports or cards where the full block would dominate the layout.',
+      },
+    },
+  },
+  render: (args) => (
+    <div className={layoutStyles.propDocBox}>
+      <div className={layoutStyles.propInfoHeader}>
+        <Text variant="mono-label" tone="accent">
+          size — Controls: [size]
+        </Text>
+        <Text variant="caption" tone="secondary">
+          Compact empty states stacked like report sections:
+        </Text>
+      </div>
+      <div className={layoutStyles.propPreviewArea}>
+        <EmptyState
+          size={args.size}
+          icon={<Icon icon={CheckCircle} size="xs" tone="muted" />}
+          title="No critical incompatibilities"
+        />
+        <EmptyState
+          size={args.size}
+          icon={<Icon icon={Inbox} size="xs" tone="muted" />}
+          title="No recommendations"
+          description="The report did not suggest CV changes."
         />
       </div>
     </div>

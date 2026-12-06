@@ -10,11 +10,41 @@
     box-sizing: border-box;
   }
 
+  .icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
   .description {
     max-width: calc(var(--ui-grid-cell) * 13);
   }
 
   .actions {
     margin-top: var(--ui-space-2);
+  }
+
+  /* Compact: one grid row, left-aligned, dashed hairline instead of a solid frame. */
+  .compact {
+    text-align: left;
+    min-height: var(--ui-grid-cell);
+    padding: 0 var(--ui-space-3);
+    box-shadow: none;
+    border: var(--ui-border-width, 1px) dashed var(--ui-border-subtle);
+    background-color: transparent;
+  }
+
+  .compact .title {
+    margin: 0;
+  }
+
+  .compact .description {
+    max-width: none;
+    color: var(--ui-text-muted);
+  }
+
+  .compact .actions {
+    margin-top: 0;
+    margin-left: auto;
   }
 }
