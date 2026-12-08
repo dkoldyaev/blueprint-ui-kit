@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { cn } from '../../utils';
 import type { SemanticTone } from '../../tokens';
-import { Slot } from '@radix-ui/react-slot';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { Spinner } from '../Spinner';
 import styles from './Button.module.css';
 
@@ -65,7 +65,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         aria-disabled={isDisabled || undefined}
         {...rest}
       >
-        {children}
+        {/* The icons go inside the child element (a link), around its own content. */}
+        {startIcon !== undefined && (
+          <span className={styles.iconSlot} aria-hidden="true">
+            {startIcon}
+          </span>
+        )}
+        <Slottable>{children}</Slottable>
+        {endIcon !== undefined && (
+          <span className={styles.iconSlot} aria-hidden="true">
+            {endIcon}
+          </span>
+        )}
       </Comp>
     );
   }
