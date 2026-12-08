@@ -1,4 +1,4 @@
-@layer legacy, ui-tokens, ui-reset, ui-atoms, ui-molecules, ui-organisms, ui-layouts, ui-utilities;
+@layer ui-base, legacy, ui-tokens, ui-reset, ui-atoms, ui-molecules, ui-organisms, ui-layouts, ui-utilities;
 
 @layer ui-tokens {
   :root {
@@ -278,17 +278,20 @@
   .ui-root *::after {
     box-sizing: border-box;
   }
+}
 
+/* Browser-default replacements: lower than every other layer. */
+@layer ui-base {
   /*
    * Plain text links (router links included) in the theme's accent instead of the browser's #00e.
-   * Zero specificity in the lowest ui layer: components and app styles that style their own <a> win.
+   * The lowest layer, below even the app's legacy styles: anything that styles its own <a> wins.
    */
   :where(a[href]) {
     color: var(--ui-primary);
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 3px;
     transition:
       color 120ms ease,
       text-decoration-color 120ms ease;
