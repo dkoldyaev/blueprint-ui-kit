@@ -38,6 +38,7 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   readonly className?: string;
   readonly bodyClassName?: string;
   readonly children: React.ReactNode;
+  readonly headerTabls?: ModalHeaderProps['tabs'];
 }
 
 /**
@@ -61,6 +62,7 @@ export function Modal({
   className,
   bodyClassName,
   children,
+  headerTabls,
   ...rest
 }: ModalProps): React.ReactElement {
   const overlayContainer = useOverlayContainer();
@@ -138,6 +140,7 @@ export function Modal({
                       hideCloseButton={hideCloseButton}
                       closeLabel={closeLabel}
                       onClose={onClose}
+                      tabs={headerTabls}
                     />
                     <ModalBody className={bodyClassName}>{children}</ModalBody>
                     {footer !== undefined && <ModalFooter>{footer}</ModalFooter>}

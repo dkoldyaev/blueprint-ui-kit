@@ -3,7 +3,8 @@
     display: block;
     width: 100%;
     width: round(down, 100%, var(--ui-grid-cell));
-    height: calc(var(--ui-grid-cell) * 3);
+    field-sizing: content;
+    height: calc-size(auto, round(up, size, var(--ui-grid-cell)));
     min-height: calc(var(--ui-grid-cell) * 3);
     padding: var(--ui-space-2) var(--ui-space-3);
     font-family: var(--ui-font-sans);
