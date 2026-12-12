@@ -76,5 +76,10 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,css,json}": "prettier --write --ignore-unknown"
+  },
+  "overrides": {
+    "cross-spawn@7": "^7.1.1",
+    "minimatch@11": "^11.0.10",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1"
   }
 }
