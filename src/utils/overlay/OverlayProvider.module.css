@@ -14,7 +14,8 @@
     box-sizing: border-box;
   }
 
-  .overlayRoot > * {
+  /* A viewport Overlay frame covers the whole screen: it stays click-through, its surface and backdrop opt in. */
+  .overlayRoot > :not([data-ui-overlay='viewport']) {
     pointer-events: auto;
   }
 }
