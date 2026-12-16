@@ -16,7 +16,7 @@
 
   .header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     min-height: var(--ui-grid-cell);
     gap: var(--ui-space-3);
