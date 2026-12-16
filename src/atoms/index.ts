@@ -52,6 +52,7 @@ export {
   type StatusDotTone,
   type StatusDotSize,
 } from './StatusDot';
+export { Radio, type RadioProps } from './Radio';
 export { Spinner, type SpinnerProps, type SpinnerSize } from './Spinner';
 export {
   Skeleton,
