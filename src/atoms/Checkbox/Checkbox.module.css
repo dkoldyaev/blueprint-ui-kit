@@ -1,7 +1,7 @@
 @layer ui-atoms {
   .labelWrapper {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--ui-space-2);
     min-height: var(--ui-grid-cell);
     cursor: pointer;
