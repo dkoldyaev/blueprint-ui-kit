@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { useBlueprintGrid, useControllableState } from '../../hooks';
 import { cn } from '../../utils';
-import { Flex, type FlexProps } from '../../atoms';
+import { Flex } from '../../atoms';
 import { SectionHeader } from '../SectionHeader';
 import styles from './CollapsibleSection.module.css';
 
@@ -17,7 +17,6 @@ export interface CollapsibleSectionProps extends Omit<React.HTMLAttributes<HTMLE
   readonly expandLabel?: string | null;
   readonly collapseLabel?: string | null;
   readonly children: React.ReactNode;
-  readonly gap?: FlexProps['gap'];
 }
 
 /**
@@ -40,7 +39,6 @@ export const CollapsibleSection = forwardRef<HTMLElement, CollapsibleSectionProp
       collapseLabel = null,
       children,
       className,
-      gap,
       ...rest
     },
     ref,
@@ -72,7 +70,6 @@ export const CollapsibleSection = forwardRef<HTMLElement, CollapsibleSectionProp
         direction="column"
         fullWidth
         className={cn(styles.section, className)}
-        gap={gap}
         {...rest}
       >
         <SectionHeader

@@ -1,9 +1,9 @@
+import { type AccordionHeaderMinHeight, useAccordionContext } from './AccordionContext';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Icon, Text } from '../../atoms';
 import { cn } from '../../utils';
 import React from 'react';
 import styles from './Accordion.module.css';
-import { useAccordionContext } from './AccordionContext';
 
 export interface AccordionItemProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -15,6 +15,10 @@ export interface AccordionItemProps extends Omit<
   readonly actionLabel?: React.ReactNode;
   readonly bullet?: boolean | React.ReactNode;
   readonly disabled?: boolean;
+  /** Snap the header height to the 32px grid; defaults to the accordion's `snapHeaders`. */
+  readonly snapHeader?: boolean;
+  /** Header min height; defaults to the accordion's `headerMinHeight`. */
+  readonly headerMinHeight?: AccordionHeaderMinHeight;
 }
 
 export function AccordionItemComponent({
@@ -24,6 +28,8 @@ export function AccordionItemComponent({
   actionLabel,
   bullet: itemBullet,
   disabled = false,
+  snapHeader: itemSnapHeader,
+  headerMinHeight: itemHeaderMinHeight,
   className,
   children,
   ...rest
@@ -33,12 +39,16 @@ export function AccordionItemComponent({
     toggleItem,
     defaultActionLabel,
     bullet: defaultBullet,
+    snapHeaders = true,
+    headerMinHeight = 'cell',
   } = useAccordionContext();
 
   const isExpanded = activeExpandedIds.includes(id);
   const hasContent = (content !== undefined && content !== null) || children !== undefined;
   const showBullet = itemBullet !== undefined ? itemBullet : defaultBullet;
   const actionText = actionLabel ?? defaultActionLabel;
+  const snapHeader = itemSnapHeader ?? snapHeaders;
+  const minHeight = itemHeaderMinHeight ?? headerMinHeight;
 
   const handleToggle = () => {
     if (disabled || !hasContent) {
@@ -68,9 +78,10 @@ export function AccordionItemComponent({
       {...rest}
     >
       <div
-        data-ui-snap
+        data-ui-snap={snapHeader ? '' : undefined}
         className={cn(
           styles.header,
+          minHeight === 'line' && styles.headerLine,
           disabled && styles.headerDisabled,
           !hasContent && styles.headerStatic,
         )}

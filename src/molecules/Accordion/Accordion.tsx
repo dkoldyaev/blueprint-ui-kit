@@ -1,11 +1,15 @@
-import { AccordionContext, type AccordionContextValue } from './AccordionContext';
+import {
+  AccordionContext,
+  type AccordionContextValue,
+  type AccordionHeaderMinHeight,
+} from './AccordionContext';
 import { AccordionItemComponent, type AccordionItemProps } from './AccordionItemComponent';
 import React, { forwardRef, useMemo } from 'react';
 import { useBlueprintGrid, useControllableState } from '../../hooks';
 import { cn } from '../../utils';
 import styles from './Accordion.module.css';
 
-export type { AccordionItemProps };
+export type { AccordionHeaderMinHeight, AccordionItemProps };
 
 export interface AccordionItem {
   readonly id: string;
@@ -14,6 +18,8 @@ export interface AccordionItem {
   readonly actionLabel?: React.ReactNode;
   readonly bullet?: boolean | React.ReactNode;
   readonly disabled?: boolean;
+  readonly snapHeader?: boolean;
+  readonly headerMinHeight?: AccordionHeaderMinHeight;
   readonly defaultExpanded?: boolean;
 }
 
@@ -24,6 +30,10 @@ export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement
   readonly onToggleItem?: (id: string, expanded: boolean) => void;
   readonly defaultActionLabel?: string;
   readonly bullet?: boolean;
+  /** Snap item header heights to the 32px grid (default); off lets a multi-line title keep its own height. */
+  readonly snapHeaders?: boolean;
+  /** Header min height: one 32px grid cell (default) or one line of the title. */
+  readonly headerMinHeight?: AccordionHeaderMinHeight;
   readonly multiple?: boolean;
   readonly children?: React.ReactNode;
 }
@@ -41,6 +51,8 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(function Accord
     onToggleItem,
     defaultActionLabel = 'Details',
     bullet = true,
+    snapHeaders = true,
+    headerMinHeight = 'cell',
     multiple = true,
     className,
     children,
@@ -95,8 +107,10 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(function Accord
       toggleItem,
       defaultActionLabel,
       bullet,
+      snapHeaders,
+      headerMinHeight,
     }),
-    [activeExpandedIds, defaultActionLabel, bullet],
+    [activeExpandedIds, defaultActionLabel, bullet, snapHeaders, headerMinHeight],
   );
 
   return (
@@ -112,6 +126,8 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(function Accord
                 actionLabel={item.actionLabel}
                 bullet={item.bullet}
                 disabled={item.disabled}
+                snapHeader={item.snapHeader}
+                headerMinHeight={item.headerMinHeight}
               />
             ))
           : children}

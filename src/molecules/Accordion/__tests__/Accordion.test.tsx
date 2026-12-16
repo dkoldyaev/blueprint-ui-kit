@@ -66,4 +66,31 @@ describe('Accordion molecule', () => {
     const { container } = render(<Accordion items={items} bullet={false} />);
     expect(container.textContent).not.toContain('•');
   });
+
+  it('snaps headers to the grid unless snapHeaders is off or overridden per item', () => {
+    const header = (title: string) => screen.getByText(title).closest('[role="button"]');
+    const { unmount } = render(<Accordion items={items} />);
+    expect(header('Zero Implicit Fallbacks Architecture')?.hasAttribute('data-ui-snap')).toBe(true);
+    unmount();
+
+    render(
+      <Accordion items={[items[0]!, { ...items[1]!, snapHeader: true }]} snapHeaders={false} />,
+    );
+    expect(header('Zero Implicit Fallbacks Architecture')?.hasAttribute('data-ui-snap')).toBe(
+      false,
+    );
+    expect(header('Design System Token Compliance')?.hasAttribute('data-ui-snap')).toBe(true);
+  });
+
+  it('uses a one-line header min height when headerMinHeight is line, overridable per item', () => {
+    const header = (title: string) => screen.getByText(title).closest('[role="button"]');
+    render(
+      <Accordion
+        items={[items[0]!, { ...items[1]!, headerMinHeight: 'cell' }]}
+        headerMinHeight="line"
+      />,
+    );
+    expect(header('Zero Implicit Fallbacks Architecture')?.className).toMatch(/headerLine/);
+    expect(header('Design System Token Compliance')?.className).not.toMatch(/headerLine/);
+  });
 });
