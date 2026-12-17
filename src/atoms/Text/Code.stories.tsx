@@ -67,7 +67,7 @@ export const Base: Story = {
 export const PropChildren: Story = {
   name: 'children (Control: children)',
   args: {
-    children: 'pnpm --filter @blueprint/ui-kit storybook',
+    children: 'pnpm --filter @dkoldyaev/blueprint-ui-kit storybook',
   },
   parameters: {
     controls: {

@@ -202,7 +202,7 @@ function InteractiveDashboardDemo(args: DashboardLayoutProps): React.ReactElemen
             <TableCell padding="none">
               <Card
                 title="Standalone Package Build"
-                subtitle="@blueprint/ui-kit"
+                subtitle="@dkoldyaev/blueprint-ui-kit"
                 tone="success"
                 footer={
                   <Text variant="caption" tone="muted">

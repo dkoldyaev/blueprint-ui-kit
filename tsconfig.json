@@ -17,8 +17,8 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@blueprint/ui-kit": ["./src/index.ts"],
-      "@blueprint/ui-kit/*": ["./src/*"],
+      "@dkoldyaev/blueprint-ui-kit": ["./src/index.ts"],
+      "@dkoldyaev/blueprint-ui-kit/*": ["./src/*"],
       "@ui-kit": ["./src/index.ts"],
       "@ui-kit/*": ["./src/*"]
     }

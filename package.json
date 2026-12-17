@@ -1,7 +1,16 @@
 {
-  "name": "@blueprint/ui-kit",
+  "name": "@dkoldyaev/blueprint-ui-kit",
   "version": "1.0.0",
   "description": "Blueprint Design System — Independent React UI-Kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dkoldyaev/blueprint-ui-kit.git"
+  },
+  "homepage": "https://blueprint-ui-kit.dkoldyaev.com",
+  "bugs": {
+    "url": "https://github.com/dkoldyaev/blueprint-ui-kit/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -32,7 +41,8 @@
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --no-open --ci",
     "storybook:build": "storybook build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -81,5 +91,8 @@
     "cross-spawn@7": "^7.1.1",
     "minimatch@11": "^11.0.10",
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
