@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cn } from '../../utils';
 import type { SemanticTone } from '../../tokens';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { Spinner } from '../Spinner';
 import styles from './Button.module.css';
 
